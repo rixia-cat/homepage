@@ -1,4 +1,4 @@
-import { type JSX, cloneElement } from "react";
+import { cloneElement, type JSX } from "react";
 
 interface LinkButtonProps {
   href: string;

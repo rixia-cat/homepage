@@ -1,43 +1,46 @@
 "use client";
 
-import PageUpDownButtons from "@/components/floating-action/PageUpDownButtons";
+import { ArrowUp } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 
+export function progressFor(scrollTop: number, scrollHeight: number, viewportHeight: number) {
+  const range = scrollHeight - viewportHeight;
+  return range > 0 ? Math.max(0, Math.min(100, (scrollTop / range) * 100)) : 0;
+}
+
 export default function FloatingBottomActionBar() {
-  const [viewportHeight, setViewportHeight] = useState(0);
-  const [scrollHeight, setScrollHeight] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    const updateScrollPositions = () => {
-      setViewportHeight(window.innerHeight);
-      setScrollHeight(document.body.scrollHeight);
-      setScrollY(window.scrollY);
+    const update = () => {
+      setProgress(progressFor(window.scrollY, document.documentElement.scrollHeight, window.innerHeight));
+      setShowBackToTop(window.scrollY > 480);
     };
-
-    window.addEventListener("resize", updateScrollPositions);
-    window.addEventListener("scroll", updateScrollPositions);
-
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener("resize", updateScrollPositions);
-      window.removeEventListener("scroll", updateScrollPositions);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
 
-  const scrollPercentage = Math.round((scrollY / (scrollHeight - viewportHeight)) * 100);
-  const cappedScrollPercentage = Math.max(0, Math.min(100, scrollPercentage));
-
   return (
-    <div className="sticky inset-x-0 right-0 bottom-0 z-floating_action flex justify-end pr-2 pb-2">
-      {/* biome-ignore lint/nursery/useSortedClasses: <explanation> */}
-      <div className="flex flex-row items-center gap-x-2 rounded-2xl bg-white/35 dark:bg-gray-600/35 border border-gray-800/30 px-2 pt-0.5 pb-1 text-gray-800 backdrop-blur-sm dark:border-gray-700/70">
-        {/* <div className="flex flex-col items-center">
-        </div>
-
-        <div className="h-full w-px bg-gray-600/75"></div> */}
-
-        <PageUpDownButtons scrollPercentage={cappedScrollPercentage} />
+    <>
+      <div aria-hidden="true" className="fixed top-14 right-0 left-0 z-floating-action h-0.5 bg-transparent">
+        <div className="h-full bg-primary" style={{ width: `${progress}%` }} />
       </div>
-    </div>
+      {showBackToTop && (
+        <button
+          aria-label="ページの先頭へ戻る"
+          className="fixed right-4 bottom-4 z-floating-action grid size-11 place-items-center rounded-full border border-border-strong bg-surface-raised text-primary shadow-card hover:bg-primary-soft"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          type="button"
+        >
+          <ArrowUp aria-hidden="true" size="1.25rem" />
+        </button>
+      )}
+    </>
   );
 }

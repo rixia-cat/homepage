@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 export default function SiteLogoLink() {
   return (
-    <a
+    <Link
       href="/"
-      className="flex flex-row items-center rounded-lg px-1 transition-all duration-500 hover:bg-primary/10 dark:hover:bg-primary-dark/15"
+      className="flex min-h-11 flex-row items-center rounded-lg px-1 transition-colors hover:bg-primary-soft"
     >
       <div className="flex items-center pr-2">
         <Image
@@ -16,7 +17,7 @@ export default function SiteLogoLink() {
           className="h-8 w-auto"
         />
       </div>
-      <p className=" text-2xl text-blueblack dark:text-blueblack-dark">rixia.dev</p>
-    </a>
+      <span className="text-2xl text-foreground">rixia.dev</span>
+    </Link>
   );
 }

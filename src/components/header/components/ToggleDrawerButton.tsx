@@ -1,3 +1,5 @@
+"use client";
+
 import { List } from "@phosphor-icons/react/dist/ssr";
 import * as Dialog from "@radix-ui/react-dialog";
 import SiteDrawerContent from "./SiteDrawerContent";
@@ -10,7 +12,7 @@ export default function ToggleDrawerButton() {
       <Dialog.Trigger asChild>
         <button
           aria-label="サイドドロワーを表示"
-          className="ransition-all mr-2 rounded-full border border-gray-500/25 p-2 text-gray-600 hover:bg-primary/10 md:hidden dark:border-gray-700/85 dark:text-gray-300/85 dark:hover:bg-primary-dark/15"
+          className="mr-2 grid size-11 place-items-center rounded-full border border-border-strong text-foreground transition-colors hover:bg-primary-soft md:hidden"
           type="button"
         >
           <List size={ICONSIZE} />

@@ -1,6 +1,6 @@
-import { judgeAndExtractImgNode } from "@/features/article/markdown/utils/parseReactNode";
-import type { MDXRemoteProps } from "next-mdx-remote";
 import Image from "next/image";
+import type { MDXRemoteProps } from "next-mdx-remote";
+import { judgeAndExtractImgNode } from "@/features/article/markdown/utils/parseReactNode";
 import CodeBlock from "./components/code/CodeBlock";
 
 export function articleMarkdownComponents(components: MDXRemoteProps["components"]): MDXRemoteProps["components"] {
@@ -96,7 +96,7 @@ export function articleMarkdownComponents(components: MDXRemoteProps["components
               fill
               quality={75}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className=" !relative h-full w-auto rounded-sm object-scale-down object-left"
+              className="!relative h-full w-auto rounded-sm object-scale-down object-left"
             />
           </div>
         );

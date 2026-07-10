@@ -1,17 +1,3 @@
-import LabelChip from "@/components/chip/LabelChip";
-import { interests, likeGames, likesArtists } from "@/features/profile/consts/profile";
-import {
-  backendDatabases,
-  backendFrameworks,
-  backendLanguages,
-  certifications,
-  frontendFrameworks,
-  frontendLanguages,
-  mobileFrameworks,
-  mobileLanguages,
-  otherSkils,
-} from "@/features/profile/consts/skills";
-import { urbanist } from "@/util/font";
 import {
   Certificate,
   Code,
@@ -27,8 +13,22 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
+import LabelChip from "@/components/chip/LabelChip";
+import { interests, likeGames, likesArtists } from "@/features/profile/consts/profile";
+import {
+  backendDatabases,
+  backendFrameworks,
+  backendLanguages,
+  certifications,
+  frontendFrameworks,
+  frontendLanguages,
+  mobileFrameworks,
+  mobileLanguages,
+  otherSkils,
+} from "@/features/profile/consts/skills";
+import { urbanist } from "@/util/font";
 
-// biome-ignore lint/correctness/noEmptyPattern: <explanation>
+// biome-ignore lint/correctness/noEmptyPattern: Next.js passes no route parameters for this page.
 export async function generateMetadata({}, parent: ResolvingMetadata): Promise<Metadata> {
   const parentMetadata = await parent;
   return {
@@ -94,7 +94,7 @@ export default function About() {
                 height={101}
                 priority={true}
                 loading="eager"
-                className="h-full w-auto "
+                className="h-full w-auto"
               />
             </div>
           </div>
@@ -105,9 +105,7 @@ export default function About() {
           </h3>
           <div className="mt-4 flex flex-col gap-y-2 rounded-xl border border-card_border bg-card_background px-4 py-6 text-base leading-7 dark:border-card_border-dark dark:bg-card_background-dark">
             <p>rixia (りーしゃ）です。</p>
-            <p>
-              フロントエンド・モバイルアプリが好き・得意なエンジニアです。
-            </p>
+            <p>フロントエンド・モバイルアプリが好き・得意なエンジニアです。</p>
           </div>
 
           <h3 className="mt-8 mb-3 flex flex-row flex-nowrap items-center text-blueblack dark:text-blueblack-dark">

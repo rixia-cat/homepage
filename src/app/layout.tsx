@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 import Footer from "@/components/footer/Footer";
 import { Header } from "@/components/header/Header";
 import { mainFont } from "@/util/font";
-import { ThemeProvider } from "next-themes";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rixia.dev"),
-  title: "rixia.dev",
+  title: { default: "rixia.dev", template: "%s | rixia.dev" },
   description: "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "rixia.dev",
     description: "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。",
@@ -25,11 +26,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" suppressHydrationWarning className={mainFont.className}>
-      <body className="flex min-h-screen flex-col ">
+      <body className="flex min-h-screen flex-col">
         <ThemeProvider attribute="class" enableSystem defaultTheme="system">
           <Header />
           {/* iOSなどでbackground */}
-          <div className="flex-1 bg-background dark:bg-background-dark">{children}</div>
+          <div className="flex-1">{children}</div>
           <Footer />
         </ThemeProvider>
       </body>

@@ -1,5 +1,5 @@
-import { githubLink } from "@/features/profile/consts/profile";
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import { githubLink } from "@/features/profile/consts/profile";
 
 const ICONSIZE = "24px";
 

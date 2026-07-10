@@ -9,7 +9,7 @@ type LeadingSectionProps = {
 export default function LeadingSection({ leadingImageUrl, title, description }: LeadingSectionProps) {
   return (
     <div>
-      <div className="relative grid h-40 w-full overflow-hidden rounded-xl ">
+      <div className="relative grid h-40 w-full overflow-hidden rounded-xl">
         {leadingImageUrl ? (
           <Image
             src={leadingImageUrl}
@@ -23,9 +23,9 @@ export default function LeadingSection({ leadingImageUrl, title, description }: 
 
         <div className="col-start-1 row-start-1 h-full max-h-full min-h-full rounded-xl bg-gray-900/40 shadow-inner backdrop-blur-sm" />
 
-        <div className="col-start-1 row-start-1 h-full rounded-xl px-2 ">
+        <div className="col-start-1 row-start-1 h-full rounded-xl px-2">
           <div className="flex h-full flex-col items-center justify-center">
-            <h1 className=" text-center font-bold text-2xl text-gray-100 mix-blend-luminosity sm:text-3xl dark:text-gray-200 ">
+            <h1 className="text-center font-bold text-2xl text-gray-100 mix-blend-luminosity sm:text-3xl dark:text-gray-200">
               <span className="drop-shadow">{title}</span>
             </h1>
 

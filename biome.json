@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.8.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -15,25 +15,31 @@
     "lineWidth": 120,
     "attributePosition": "auto"
   },
-  "organizeImports": { "enabled": true },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
       "recommended": true,
       "complexity": {
         "noBannedTypes": "error",
-        "noUselessTypeConstraint": "error"
+        "noUselessTypeConstraint": "error",
+        "noImportantStyles": "off"
       },
       "correctness": {
         "noPrecisionLoss": "error",
         "noUnusedVariables": "warn",
-        "noUnusedImports": "warn",
-        "useArrayLiterals": "error"
+        "noUnusedImports": "warn"
       },
       "style": {
         "noNamespace": "error",
         "useAsConstAssertion": "error",
-        "useBlockStatements": "off"
+        "useBlockStatements": "off",
+        "useArrayLiterals": "error"
       },
       "suspicious": {
         "noExplicitAny": "warn",
@@ -46,14 +52,15 @@
         "useSortedClasses": "error"
       }
     },
-    "ignore": [
-      "**/node_modules/",
-      "**/.next/",
-      "**/out/",
-      "**/public/",
-      "**/tailwind.config.ts",
-      "**/eslint.js",
-      "**/generated/**"
+    "includes": [
+      "**",
+      "!**/node_modules/",
+      "!**/.next/",
+      "!**/out/",
+      "!**/public/",
+      "!**/tailwind.config.ts",
+      "!**/eslint.js",
+      "!**/generated/**"
     ]
   },
   "javascript": {

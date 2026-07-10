@@ -62,8 +62,7 @@ export default async function CodeBlock({ children }: { children: ReactNode }) {
     theme: "one-dark-pro",
   });
   return (
-    // biome-ignore lint/security/noDangerouslySetInnerHtmlWithChildren: <explanation>
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+    // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki returns trusted highlighted HTML from article source.
     <div className={styles.codeBlockContainer} dangerouslySetInnerHTML={{ __html: html }} />
   );
 }

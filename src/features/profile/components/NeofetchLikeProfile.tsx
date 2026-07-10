@@ -1,6 +1,6 @@
 "use client";
 import { zeroWidthSpace } from "@/consts/texts";
-import { domain, calcAboutBirthUptime, logoAsciiArt, name } from "@/features/profile/consts/profile";
+import { calcAboutBirthUptime, domain, logoAsciiArt, name } from "@/features/profile/consts/profile";
 import dayjs from "@/util/dayjs";
 
 type ProfileDetailData = {
@@ -62,7 +62,7 @@ export default function NeofetchLikeProfile() {
         </div>
       </div>
       {/* ターミナル表示部分 */}
-      <div className="flex flex-col flex-nowrap overflow-auto ">
+      <div className="flex flex-col flex-nowrap overflow-auto">
         <div className="flex flex-row flex-nowrap p-2">
           <p className="text-xs sm:text-base">
             <span className="text-cyan-300">
@@ -83,7 +83,7 @@ export default function NeofetchLikeProfile() {
             >
               {logoAsciiArt.map((line, index) => {
                 return (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
+                  // biome-ignore lint/suspicious/noArrayIndexKey: ASCII-art lines have no stable content identifier.
                   <span key={index} className="block whitespace-pre-wrap">
                     {line}
                   </span>
@@ -101,11 +101,7 @@ export default function NeofetchLikeProfile() {
             <p>-------------------</p>
             {detailDataset.map((data) => {
               return (
-                <p
-                  key={data.title}
-                  aria-label={`「${data.title}」項目の説明`}
-                  className="flex flex-row text-nowrap leading-6"
-                >
+                <p key={data.title} className="flex flex-row text-nowrap leading-6">
                   <span className="text-cyan-300">{data.title}: </span>
                   {data.type === "link" ? (
                     <a href={data.value} className="pl-2 underline">

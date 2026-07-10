@@ -1,7 +1,7 @@
+import { Book, CaretCircleDoubleRight } from "@phosphor-icons/react/dist/ssr";
 import RecentArticleSingleLineListView from "@/features/article/recent-list/components/RecentArticleSingleLineListView";
 import NeofetchLikeProfile from "@/features/profile/components/NeofetchLikeProfile";
 import { nunito } from "@/util/font";
-import { Book, CaretCircleDoubleRight } from "@phosphor-icons/react/dist/ssr";
 
 const leadingPrefixText = "I'm ";
 const leadingNameText = "rixia";
@@ -35,7 +35,7 @@ export default function Home() {
         </section>
 
         <section className="mt-10">
-          <h2 className="flex items-center justify-between ">
+          <h2 className="flex items-center justify-between">
             <div className="flex flex-nowrap items-center">
               <Book size="2.75rem" className="mr-2 text-blueblack dark:text-blueblack-dark" />
               <span className="text-3xl text-blueblack dark:text-blueblack-dark">blog</span>
