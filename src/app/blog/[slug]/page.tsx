@@ -67,16 +67,14 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <main className="min-w-0 grow lg:max-w-[46rem]">
           <Link
             href="/blog"
-            className="group mb-5 inline-flex min-h-10 items-center rounded-lg px-2 text-foreground-muted text-sm transition-colors hover:bg-primary-soft hover:text-primary"
+            className="group -ml-2 mb-5 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 font-medium text-foreground-muted text-sm transition-colors hover:bg-primary-soft/80 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
           >
-            <span className="flex flex-row items-center gap-2">
-              <ArrowUUpLeft
-                aria-hidden="true"
-                className="group-hover:-translate-x-0.5 transition-transform"
-                size="1.1rem"
-              />
-              <span>記事一覧へ</span>
-            </span>
+            <ArrowUUpLeft
+              aria-hidden="true"
+              className="group-hover:-translate-x-0.5 transition-transform"
+              size="1.1rem"
+            />
+            <span>記事一覧へ</span>
           </Link>
 
           <LeadingSection

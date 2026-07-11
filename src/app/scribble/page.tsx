@@ -30,7 +30,7 @@ export default async function ScribblePage() {
 
         <ScribbleListView scribbles={scribbles} />
       </main>
-      <aside className="hidden w-64 shrink-0 flex-col gap-y-4 pt-[7.75rem] lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col gap-y-4 pt-[7rem] lg:flex">
         <ProfileCard />
       </aside>
     </div>

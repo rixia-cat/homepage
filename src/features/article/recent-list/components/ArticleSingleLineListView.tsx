@@ -1,4 +1,4 @@
-import { CalendarDots } from "@phosphor-icons/react/dist/ssr";
+import { CalendarDots, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { ArticleSummary } from "@/content/model";
 import ArticleImageThumbnail from "@/features/article/components/ArticleImageThumbnail";
@@ -58,12 +58,11 @@ export default function ArticleSingleLineList({ articles, andmoreCount }: Articl
                       <span>公開</span>
                       <time dateTime={article.publishedAt}>{publishedAtStr}</time>
                     </p>
-                    {updatedAtStr !== publishedAtStr && (
-                      <p className="flex items-center gap-1">
-                        <span>更新</span>
-                        <time dateTime={article.updatedAt}>{updatedAtStr}</time>
-                      </p>
-                    )}
+                    <p className="flex items-center gap-1">
+                      <Sparkle aria-hidden="true" size="0.9rem" />
+                      <span>更新</span>
+                      <time dateTime={article.updatedAt}>{updatedAtStr}</time>
+                    </p>
                   </div>
                 </div>
               </div>

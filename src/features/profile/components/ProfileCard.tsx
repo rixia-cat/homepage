@@ -7,84 +7,82 @@ type ProfileCardProps = {
   isCompact?: boolean;
 };
 
-export default async function ProfileCard({ isCompact = false }: ProfileCardProps) {
+export default function ProfileCard({ isCompact = false }: ProfileCardProps) {
   return (
-    <section className="flex flex-col rounded-lg border border-border bg-surface p-4">
-      <div className="mb-3 flex w-full flex-row flex-nowrap items-center border-primary/35 border-b border-dashed pb-2 align-middle dark:border-primary-dark/35">
-        <Link href="/about" className="flex min-h-11 items-center">
-          <UserCircle className="mr-1.5" size="1.75rem" />
-          <p className="line-clamp-2 font-bold text-blueblack text-lg no-underline hover:underline dark:text-blueblack-dark">
-            プロフィール
-          </p>
-        </Link>
-      </div>
-      <div className="">
-        <div className="flex flex-col items-center">
-          <div className="flex h-24 flex-col items-center justify-center rounded-full bg-gray-200 p-4 dark:bg-gray-800">
-            <Image
-              src="/image/profile/rixia.svg"
-              alt="rixiaのプロフィール画像"
-              width={90}
-              height={90}
-              priority={true}
-              loading="eager"
-              className="h-full w-auto"
-            />
-          </div>
-        </div>
-        <p className="mb-2 text-start font-bold text-blueblack text-xl dark:text-blueblack-dark">{name}</p>
-        <p className="text-start text-gray-500 text-sm dark:text-gray-300">{leadingJobDescription}</p>
+    <section className="rounded-xl border border-border/80 bg-surface/65 p-4 shadow-sm">
+      <Link href="/about" className="group flex min-h-11 items-center gap-2 border-border/70 border-b pb-3">
+        <span className="grid size-8 place-items-center rounded-lg bg-primary-soft text-primary">
+          <UserCircle aria-hidden="true" size="1.3rem" />
+        </span>
+        <span className="font-semibold text-foreground text-lg transition-colors group-hover:text-primary">
+          プロフィール
+        </span>
+      </Link>
 
-        {isCompact === false && (
-          <>
-            <div className="mt-3 flex flex-row flex-wrap gap-2">
-              {profileLinks.map((link) => {
+      <div className="mt-4 flex items-center gap-3">
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-background/70 p-3">
+          <Image
+            src="/image/profile/rixia.svg"
+            alt="rixiaのプロフィール画像"
+            width={90}
+            height={90}
+            priority={true}
+            loading="eager"
+            className="h-full w-auto"
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="font-semibold text-foreground text-lg">{name}</p>
+          <p className="mt-0.5 text-foreground-muted text-xs leading-relaxed">{leadingJobDescription}</p>
+        </div>
+      </div>
+
+      {!isCompact && (
+        <>
+          <div className="mt-4 flex gap-2 border-border/60 border-b pb-4">
+            {profileLinks.map((link) => {
+              return (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  title={link.title}
+                  aria-label={link.title}
+                  className="grid size-9 place-items-center rounded-lg border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+                  rel="noreferrer"
+                >
+                  <link.icon aria-hidden="true" size="1.2rem" />
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="mt-4">
+            <p className="mb-2 font-medium text-foreground-muted text-xs">好き・興味のある分野</p>
+            <div className="flex flex-wrap gap-1.5">
+              {interests.map((interestItem) => {
                 return (
-                  <a
-                    key={link.url}
-                    href={link.url}
-                    target="_blank"
-                    title={link.title}
-                    className="flex flex-row flex-nowrap items-center rounded-full border border-gray-400 p-1.5 hover:bg-primary/5 dark:border-gray-600 dark:hover:bg-primary-dark/15"
-                    rel="noreferrer"
-                  >
-                    <link.icon size="1.75rem" className="text-gray-500" />
-                  </a>
+                  <span key={interestItem} className="rounded-full bg-primary-soft px-2 py-1 text-foreground text-xs">
+                    {interestItem}
+                  </span>
                 );
               })}
             </div>
-            <div className="my-3 h-[1px] w-full bg-primary/15 dark:bg-primary-dark/25" />
+          </div>
+        </>
+      )}
 
-            <div className="flex flex-col">
-              <p className="mb-2 font-bold text-gray-500 text-sm dark:text-gray-400">好き・興味のある分野</p>
-              <div className="flex flex-row flex-wrap items-center gap-1">
-                {interests.map((interestItem) => {
-                  return (
-                    <div
-                      key={interestItem}
-                      className="flex h-6 items-center rounded-full border border-chip_border bg-chip_background px-1.5 dark:border-chip_border-dark dark:bg-card_background-dark"
-                    >
-                      <span className="text-blueblack text-xs dark:text-blueblack-dark"> {interestItem}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </>
-        )}
-
-        <div className="my-3 h-[1px] w-full bg-primary/15 dark:bg-primary-dark/25" />
-
-        <div className="flex flex-row flex-wrap">
-          <Link
-            href="/about"
-            className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-3 text-foreground-muted hover:bg-primary-soft"
-          >
-            <CaretCircleDoubleRight size="1.4rem" className="mr-1 text-gray-500 dark:text-gray-400" />
-            <span className="text-gray-500 text-sm hover:underline dark:text-gray-400">詳しく見る</span>
-          </Link>
-        </div>
-      </div>
+      <Link
+        href="/about"
+        className="group -mx-2 mt-4 inline-flex min-h-10 items-center gap-1 rounded-lg px-2 font-medium text-primary text-sm transition-colors hover:bg-primary-soft/80 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+      >
+        <CaretCircleDoubleRight
+          aria-hidden="true"
+          className="transition-transform group-hover:translate-x-0.5"
+          size="1.2rem"
+        />
+        <span>詳しく見る</span>
+      </Link>
     </section>
   );
 }

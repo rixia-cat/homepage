@@ -1,111 +1,51 @@
+"use client";
+
 import type { Scribble } from "@/content/model";
-import { stableColorIndex } from "@/features/scribble/utils/color";
+import ScribbleDialog from "@/features/scribble/components/ScribbleDialog";
+import { getScribbleVisualClasses, scribbleTapeShapeClass } from "@/features/scribble/components/scribblePaperStyles";
+import dayjs from "@/util/dayjs";
 import { handwriteLike } from "@/util/font";
 
 type ScribbleCardProps = {
   scribble: Scribble;
 };
 
-const tapeColorClassPairs = [
-  {
-    default: "before:bg-blue-800/25",
-    dark: "dark:before:bg-blue-500/25",
-  },
-  {
-    default: "before:bg-green-800/25",
-    dark: "dark:before:bg-green-500/25",
-  },
-  {
-    default: "before:bg-yellow-800/25",
-    dark: "dark:before:bg-yellow-500/25",
-  },
-  {
-    default: "before:bg-red-800/25",
-    dark: "dark:before:bg-red-500/25",
-  },
-  {
-    default: "before:bg-indigo-800/25",
-    dark: "dark:before:bg-indigo-500/25",
-  },
-  {
-    default: "before:bg-pink-800/25",
-    dark: "dark:before:bg-pink-500/25",
-  },
-  {
-    default: "before:bg-purple-800/25",
-    dark: "dark:before:bg-purple-500/25",
-  },
-  {
-    default: "before:bg-gray-800/25",
-    dark: "dark:before:bg-gray-500/25",
-  },
-  {
-    default: "before:bg-orange-800/25",
-    dark: "dark:before:bg-orange-500/25",
-  },
-];
+const MAX_PREVIEW_CHARS = 140;
 
-const paperColorClassPairs = [
-  {
-    default: "bg-yellow-100/45",
-    dark: "dark:bg-yellow-800/10",
-  },
-  {
-    default: "bg-green-100/45",
-    dark: "dark:bg-green-800/10",
-  },
-  {
-    default: "bg-blue-100/45",
-    dark: "dark:bg-blue-800/10",
-  },
-  {
-    default: "bg-red-100/45",
-    dark: "dark:bg-red-800/10",
-  },
-  {
-    default: "bg-indigo-100/45",
-    dark: "dark:bg-indigo-800/10",
-  },
-  {
-    default: "bg-pink-100/45",
-    dark: "dark:bg-pink-800/10",
-  },
-  {
-    default: "bg-purple-100/45",
-    dark: "dark:bg-purple-800/10",
-  },
-  {
-    default: "bg-gray-100/45",
-    dark: "dark:bg-gray-800/10",
-  },
-  {
-    default: "bg-orange-100/45",
-    dark: "dark:bg-orange-800/10",
-  },
-];
+function truncateText(text: string) {
+  const characters = Array.from(text);
+  return characters.length > MAX_PREVIEW_CHARS ? `${characters.slice(0, MAX_PREVIEW_CHARS).join("")}…` : text;
+}
 
-export default function ScribbleCard(props: ScribbleCardProps) {
-  const tapeColorPair = tapeColorClassPairs[stableColorIndex(props.scribble.id, tapeColorClassPairs.length)];
-  const tapeColorClass = ` ${tapeColorPair.default} ${tapeColorPair.dark}`;
-
-  const paperColorPair =
-    paperColorClassPairs[stableColorIndex(`${props.scribble.id}:paper`, paperColorClassPairs.length)];
-  const paperColorClass = ` ${paperColorPair.default} ${paperColorPair.dark}`;
-
-  const scribbleColorClasses = `${tapeColorClass} ${paperColorClass}`;
+export default function ScribbleCard({ scribble }: ScribbleCardProps) {
+  const isTruncated = Array.from(scribble.body).length > MAX_PREVIEW_CHARS;
+  const updatedAtLabel = dayjs(scribble.updatedAt).tz().format("YYYY/MM/DD HH:mm");
+  const visualClasses = getScribbleVisualClasses(scribble.id);
 
   return (
-    <article
-      className={`before:-top-4 relative mb-6 inline-block w-full break-inside-avoid rounded-md border-gray-500/15 border-r border-b p-4 shadow-sm before:absolute before:left-1/3 before:h-8 before:w-[25%] before:max-w-36 before:rotate-3 before:border-transparent before:border-x-4 before:border-dashed before:backdrop-blur-[1px] ${scribbleColorClasses}`}
-    >
-      <div className="flex flex-col" style={handwriteLike.style}>
-        <h2 className="mb-2 border-gray-800/15 border-b-2 pb-2 font-bold text-gray-800/85 text-sm dark:border-gray-300/15 dark:text-gray-300/90">
-          {props.scribble.title}
-        </h2>
-        <p className="break-words font-semibold text-gray-800/80 text-xs dark:text-gray-300/85">
-          {props.scribble.body}
-        </p>
-      </div>
-    </article>
+    <ScribbleDialog scribble={scribble}>
+      <button
+        type="button"
+        aria-label={`${scribble.title}を読む`}
+        className={`group before:-top-4 relative mb-6 inline-block w-full cursor-pointer appearance-none break-inside-avoid rounded-md border-0 border-border/70 border-r border-b bg-transparent p-4 text-left shadow-sm transition-[filter,box-shadow] duration-200 ${scribbleTapeShapeClass} hover:shadow-card hover:brightness-105 focus-visible:outline-2 focus-visible:outline-primary ${visualClasses.card}`}
+      >
+        <span className="flex flex-col" style={handwriteLike.style}>
+          <span className="mb-2 border-border-strong/55 border-b-2 pb-2 font-bold text-base text-foreground/90 transition-colors group-hover:text-primary">
+            {scribble.title}
+          </span>
+          <span className="break-words font-semibold text-[0.8125rem] text-foreground/85 leading-relaxed">
+            {truncateText(scribble.body)}
+          </span>
+          <span className="mt-3 flex items-center justify-between gap-3 font-sans text-[0.6875rem] text-foreground-muted">
+            <time dateTime={scribble.updatedAt}>{updatedAtLabel}</time>
+            {isTruncated && (
+              <span className="whitespace-nowrap text-primary/75 text-xs transition-colors group-hover:text-primary">
+                全文を読む
+              </span>
+            )}
+          </span>
+        </span>
+      </button>
+    </ScribbleDialog>
   );
 }
