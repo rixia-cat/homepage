@@ -1,5 +1,6 @@
 import { CaretCircleDoubleRight, UserCircle } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
+import Link from "next/link";
 import { interests, leadingJobDescription, name, profileLinks } from "@/features/profile/consts/profile";
 
 type ProfileCardProps = {
@@ -8,14 +9,14 @@ type ProfileCardProps = {
 
 export default async function ProfileCard({ isCompact = false }: ProfileCardProps) {
   return (
-    <div className="flex flex-col rounded-2xl border border-card_border bg-card_background p-3 dark:border-card_border-dark dark:bg-card_background-dark">
+    <section className="flex flex-col rounded-lg border border-border bg-surface p-4">
       <div className="mb-3 flex w-full flex-row flex-nowrap items-center border-primary/35 border-b border-dashed pb-2 align-middle dark:border-primary-dark/35">
-        <a href="/about" className="flex flex-row flex-nowrap items-center">
+        <Link href="/about" className="flex min-h-11 items-center">
           <UserCircle className="mr-1.5" size="1.75rem" />
           <p className="line-clamp-2 font-bold text-blueblack text-lg no-underline hover:underline dark:text-blueblack-dark">
             プロフィール
           </p>
-        </a>
+        </Link>
       </div>
       <div className="">
         <div className="flex flex-col items-center">
@@ -75,15 +76,15 @@ export default async function ProfileCard({ isCompact = false }: ProfileCardProp
         <div className="my-3 h-[1px] w-full bg-primary/15 dark:bg-primary-dark/25" />
 
         <div className="flex flex-row flex-wrap">
-          <a
+          <Link
             href="/about"
-            className="flex flex-row flex-nowrap items-start rounded-md border border-gray-400 px-2 py-1 hover:bg-primary/5 dark:border-gray-600 dark:hover:bg-primary-dark/15"
+            className="inline-flex min-h-11 items-center rounded-md border border-border-strong px-3 text-foreground-muted hover:bg-primary-soft"
           >
             <CaretCircleDoubleRight size="1.4rem" className="mr-1 text-gray-500 dark:text-gray-400" />
             <span className="text-gray-500 text-sm hover:underline dark:text-gray-400">詳しく見る</span>
-          </a>
+          </Link>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

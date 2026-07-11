@@ -1,5 +1,6 @@
 import { Note } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata, ResolvingMetadata } from "next/types";
+import PageHeading from "@/components/page/PageHeading";
 import { contentRepository } from "@/content";
 import ProfileCard from "@/features/profile/components/ProfileCard";
 import ScribbleListView from "@/features/scribble/ScribbleCardGridView";
@@ -23,20 +24,13 @@ export async function generateMetadata({}, parent: ResolvingMetadata): Promise<M
 export default async function ScribblePage() {
   const scribbles = await contentRepository.listScribbles();
   return (
-    <div className="mx-auto flex max-w-full grow justify-center lg:max-w-screen-lg">
-      <main className="max-w-full grow px-4 py-6 md:max-w-screen-md">
-        <div className="h-14">
-          <h1 className="flex flex-row items-center">
-            <Note className="mr-2" size="2.3rem" />
-            <span className="mr-4 font-bold text-2xl text-blueblack dark:text-blueblack-dark">Scribbles</span>
-            {/* biome-ignore lint/suspicious/noCommentText: Keeps the original scribble-style subtitle. */}
-            <span className="text-gray-500 text-xs sm:text-sm dark:text-gray-400"> // とりとめのないメモ・雑記</span>
-          </h1>
-        </div>
+    <div className="mx-auto flex w-full max-w-5xl gap-8 px-4 py-8 md:px-6 md:py-12">
+      <main className="min-w-0 grow">
+        <PageHeading title="Scribbles" description="とりとめのないメモ・雑記" icon={<Note size="1.35rem" />} />
 
         <ScribbleListView scribbles={scribbles} />
       </main>
-      <aside className="mt-14 hidden w-64 min-w-64 max-w-64 flex-col gap-y-4 px-2 py-6 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col gap-y-4 pt-[7.75rem] lg:flex">
         <ProfileCard />
       </aside>
     </div>

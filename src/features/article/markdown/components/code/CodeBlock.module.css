@@ -2,8 +2,11 @@
 
 .codeBlockContainer {
   @apply max-w-full;
+}
+
+.highlightedCode {
   pre {
-    @apply text-sm mb-3 py-3 pl-3 pr-6 rounded-lg border border-gray-700 whitespace-pre overflow-x-auto;
+    @apply mb-6 overflow-x-auto rounded-b-xl border border-t-0 border-border/80 bg-code-background py-4 pr-6 pl-4 text-sm leading-relaxed whitespace-pre;
     box-sizing: border-box;
   }
 }

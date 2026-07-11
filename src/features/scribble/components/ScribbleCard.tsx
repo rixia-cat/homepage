@@ -96,13 +96,13 @@ export default function ScribbleCard(props: ScribbleCardProps) {
 
   return (
     <article
-      className={`before:-top-4 relative mt-4 h-50 w-full rounded-md border-gray-500/15 border-r border-b p-4 shadow-lg transition before:absolute before:left-1/3 before:h-8 before:w-[25%] before:max-w-36 before:rotate-3 before:border-transparent before:border-x-4 before:border-dashed before:backdrop-blur-[1px] hover:scale-110 ${scribbleColorClasses}`}
+      className={`before:-top-4 relative mb-6 inline-block w-full break-inside-avoid rounded-md border-gray-500/15 border-r border-b p-4 shadow-sm before:absolute before:left-1/3 before:h-8 before:w-[25%] before:max-w-36 before:rotate-3 before:border-transparent before:border-x-4 before:border-dashed before:backdrop-blur-[1px] ${scribbleColorClasses}`}
     >
-      <div className="flex h-full flex-col overflow-y-hidden" style={handwriteLike.style}>
-        <h2 className="mb-2 line-clamp-2 border-gray-800/15 border-b-2 pb-2 font-bold text-gray-800/85 text-sm dark:border-gray-300/15 dark:text-gray-300/90">
+      <div className="flex flex-col" style={handwriteLike.style}>
+        <h2 className="mb-2 border-gray-800/15 border-b-2 pb-2 font-bold text-gray-800/85 text-sm dark:border-gray-300/15 dark:text-gray-300/90">
           {props.scribble.title}
         </h2>
-        <p className="line-clamp-5 overflow-hidden overflow-ellipsis break-words font-semibold text-gray-800/80 text-xs dark:text-gray-300/85">
+        <p className="break-words font-semibold text-gray-800/80 text-xs dark:text-gray-300/85">
           {props.scribble.body}
         </p>
       </div>

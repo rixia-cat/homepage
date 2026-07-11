@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cloneElement, type JSX } from "react";
 
 interface LinkButtonProps {
@@ -14,13 +15,13 @@ export default function LinkButton(props: LinkButtonProps) {
     ? cloneElement(props.icon, { size: "1.5rem", className: `  ${iconHorizontalMargin}` })
     : null;
   return (
-    <a
+    <Link
       href={props.href}
-      className="flex items-center justify-center rounded-lg border border-gray-600 px-4 py-2 font-medium text-base text-blueblack dark:border-gray-500 dark:text-blueblack-dark"
+      className="inline-flex min-h-11 items-center justify-center rounded-md border border-primary px-4 font-medium text-primary hover:bg-primary-soft"
     >
       {iconPosition === "left" && clonedClassAddedIcon}
       <span>{props.label}</span>
       {iconPosition === "right" && clonedClassAddedIcon}
-    </a>
+    </Link>
   );
 }

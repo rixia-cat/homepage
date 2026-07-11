@@ -1,5 +1,7 @@
+import { Hash } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import PageHeading from "@/components/page/PageHeading";
 import { contentRepository } from "@/content";
 import ArticleCardGridView from "@/features/article/grid-view/ArticleCardGridView";
 
@@ -21,8 +23,12 @@ export default async function TagPage({ params }: TagPageProps) {
   if (!tag) notFound();
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <h1 className="mb-6 font-bold text-3xl text-foreground">{tag.label} の記事</h1>
+    <main className="mx-auto w-full max-w-5xl px-4 py-8 md:px-6 md:py-12">
+      <PageHeading
+        title={`${tag.label} の記事`}
+        description={`${tag.count}件の記事があります。`}
+        icon={<Hash size="1.35rem" />}
+      />
       <ArticleCardGridView articles={articles} />
     </main>
   );

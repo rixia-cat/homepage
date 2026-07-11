@@ -1,6 +1,7 @@
 import { Hash } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeading from "@/components/page/PageHeading";
 import { contentRepository } from "@/content";
 
 export const metadata: Metadata = { title: "タグ一覧", description: "ブログ記事のタグ一覧" };
@@ -9,10 +10,8 @@ export default async function TagsPage() {
   const tags = await contentRepository.listTags();
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8">
-      <h1 className="mb-6 flex items-center gap-2 font-bold text-3xl text-foreground">
-        <Hash aria-hidden="true" size="2rem" /> タグ一覧
-      </h1>
+    <main className="mx-auto w-full max-w-5xl px-4 py-8 md:px-6 md:py-12">
+      <PageHeading title="タグ一覧" description="記事をテーマから探せます。" icon={<Hash size="1.35rem" />} />
       <ul className="flex flex-wrap gap-3">
         {tags.map((tag) => (
           <li key={tag.id}>

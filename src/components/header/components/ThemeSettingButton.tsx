@@ -101,7 +101,7 @@ export const ThemeSettingButton = () => {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button
-          className="ransition-all rounded-full border border-gray-500/25 p-2 text-gray-600 duration-300 hover:bg-primary/10 dark:border-gray-700/85 dark:text-gray-300/85 dark:hover:bg-primary-dark/15"
+          className="grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
           aria-label="画面テーマを変更"
           type="button"
         >
@@ -111,7 +111,7 @@ export const ThemeSettingButton = () => {
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          className="z-header_popup mx-2 w-40 rounded-xl border border-gray-300 bg-white/75 shadow-lg backdrop-blur-md dark:border-gray-700 dark:bg-gray-800/75"
+          className="z-header-popup mx-2 w-40 rounded-xl border border-border bg-surface-raised shadow-overlay"
           sideOffset={2}
         >
           <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
@@ -119,7 +119,7 @@ export const ThemeSettingButton = () => {
               <DropdownMenu.RadioItem
                 value={data.mode}
                 key={data.mode}
-                className="flex w-full items-center justify-start radix-state-checked:bg-gray-200 px-4 py-2 text-gray-800 first:rounded-t-xl last:rounded-b-xl hover:bg-gray-200 dark:radix-state-checked:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-700"
+                className="flex min-h-11 w-full items-center justify-start radix-state-checked:bg-primary-soft px-4 text-foreground first:rounded-t-xl last:rounded-b-xl hover:bg-primary-soft"
               >
                 {<data.iconElm size={ICONSIZE} className="mr-2" />} {data.label}
                 <DropdownMenu.ItemIndicator className="ml-auto">

@@ -1,4 +1,4 @@
-import { ArrowUUpLeft, CalendarDots, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, ArrowUUpLeft, CalendarDots, Clock, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +9,7 @@ import ArticleMarkdown from "@/features/article/markdown/ArticleMarkdown";
 import AllTagsCard from "@/features/article/tag/components/AllTagsCard";
 import { extractArticleHeadings } from "@/features/article/toc/headings";
 import TocCard from "@/features/article/toc/TocCard";
+import { readingTimeMinutes } from "@/features/article/utils/reading-time";
 import { domain } from "@/features/profile/consts/profile";
 import dayjs from "@/util/dayjs";
 
@@ -44,53 +45,70 @@ export async function generateMetadata({ params }: ArticlePageProps, parent: Res
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const [article, tags] = await Promise.all([contentRepository.getArticleBySlug(slug), contentRepository.listTags()]);
+  const [article, tags, articles] = await Promise.all([
+    contentRepository.getArticleBySlug(slug),
+    contentRepository.listTags(),
+    contentRepository.listArticles(),
+  ]);
 
   if (!article) notFound();
 
   const publishedAt = dayjs(article.publishedAt).tz().format("YYYY/MM/DD");
   const updatedAt = dayjs(article.updatedAt).tz().format("YYYY/MM/DD");
   const headings = extractArticleHeadings(article.body);
+  const readingTime = readingTimeMinutes(article.body);
+  const articleIndex = articles.findIndex((candidate) => candidate.slug === article.slug);
+  const newerArticle = articleIndex > 0 ? articles[articleIndex - 1] : null;
+  const olderArticle = articleIndex >= 0 && articleIndex < articles.length - 1 ? articles[articleIndex + 1] : null;
 
   return (
     <div>
-      <div className="mx-auto flex max-w-full grow justify-center lg:max-w-screen-lg">
-        <main className="mx-auto max-w-full grow grid-cols-1 grid-rows-1 px-4 py-4 md:max-w-screen-md lg:mr-4">
+      <div className="mx-auto flex w-full max-w-5xl grow gap-8 px-4 pt-4 pb-6 md:px-6 md:pt-6 md:pb-8">
+        <main className="min-w-0 grow lg:max-w-[46rem]">
           <Link
             href="/blog"
-            className="mb-4 inline-flex rounded-2xl px-1 hover:bg-primary/10 hover:underline dark:hover:bg-primary-dark/15"
+            className="group mb-5 inline-flex min-h-10 items-center rounded-lg px-2 text-foreground-muted text-sm transition-colors hover:bg-primary-soft hover:text-primary"
           >
             <span className="flex flex-row items-center gap-2">
-              <ArrowUUpLeft size="1.4rem" className="text-gray-500 dark:text-gray-300" />
-              <span className="text-gray-500 text-sm dark:text-gray-300">記事一覧へ</span>
+              <ArrowUUpLeft
+                aria-hidden="true"
+                className="group-hover:-translate-x-0.5 transition-transform"
+                size="1.1rem"
+              />
+              <span>記事一覧へ</span>
             </span>
           </Link>
 
           <LeadingSection
             leadingImageUrl={article.leadingImage?.url ?? ""}
+            leadingImageAlt={article.leadingImage?.alt}
             title={article.title}
             description={article.description}
           />
 
-          <div className="my-4 flex flex-row flex-wrap justify-start gap-2">
-            <p className="flex items-center rounded-2xl border border-gray-300 px-1.5 py-0.5 text-gray-600 text-sm dark:border-gray-700 dark:text-gray-300">
-              <CalendarDots size="1.5rem" className="mr-1" />
-              <span className="mr-1">公開:</span>
+          <div className="mt-5 flex flex-row flex-wrap items-center gap-x-4 gap-y-2 text-foreground-muted text-sm">
+            <p className="flex items-center gap-1.5">
+              <CalendarDots aria-hidden="true" size="1.1rem" />
+              <span>公開</span>
               <time dateTime={article.publishedAt}>{publishedAt}</time>
             </p>
-            <p className="flex items-center rounded-2xl border border-gray-300 px-1.5 py-0.5 text-gray-600 text-sm dark:border-gray-700 dark:text-gray-300">
-              <Sparkle size="1.5rem" className="mr-1" />
-              <span className="mr-1">更新:</span>
+            <p className="flex items-center gap-1.5">
+              <Sparkle aria-hidden="true" size="1.1rem" />
+              <span>更新</span>
               <time dateTime={article.updatedAt}>{updatedAt}</time>
+            </p>
+            <p className="flex items-center gap-1.5">
+              <Clock aria-hidden="true" size="1.1rem" />
+              <span>{readingTime}分で読めます</span>
             </p>
           </div>
 
-          <div className="mt-4 mb-6 flex flex-row flex-wrap justify-start gap-2">
+          <div className="mt-3 mb-8 flex flex-row flex-wrap justify-start gap-1.5">
             {article.tags.map((tag) => (
               <Link
                 href={`/tags/${tag.id}`}
                 key={tag.id}
-                className="rounded-2xl border border-gray-300 bg-gray-100 px-2 py-1 text-sm dark:border-gray-700 dark:bg-gray-800"
+                className="rounded-full bg-primary-soft px-2.5 py-1 text-primary text-xs transition-colors hover:bg-primary/15"
               >
                 {tag.label}
               </Link>
@@ -98,8 +116,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
 
           {headings.length > 0 && (
-            <details className="mb-6 rounded-lg border border-border bg-surface p-4 lg:hidden">
-              <summary className="cursor-pointer font-semibold text-foreground">目次</summary>
+            <details className="group mb-8 rounded-xl border border-border/80 bg-surface/60 px-4 py-3 lg:hidden">
+              <summary className="cursor-pointer font-medium text-foreground text-sm marker:text-primary">目次</summary>
               <ol className="mt-3 space-y-2 text-sm">
                 {headings.map((heading) => (
                   <li className={heading.level === 3 ? "ml-4" : ""} key={heading.id}>
@@ -113,10 +131,44 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           )}
 
           <ArticleMarkdown blogBodyMarkdown={article.body} />
+
+          <nav
+            aria-label="記事ナビゲーション"
+            className="mt-14 grid max-w-[var(--article-measure)] gap-3 border-border/70 border-t pt-7 sm:grid-cols-2"
+          >
+            {newerArticle ? (
+              <Link
+                className="group flex min-h-16 items-center gap-3 rounded-xl bg-surface/70 p-4 text-foreground transition-colors hover:bg-primary-soft"
+                href={`/blog/${newerArticle.slug}`}
+              >
+                <ArrowLeft aria-hidden="true" />
+                <span>
+                  <small className="mb-0.5 block text-foreground-muted">新しい記事</small>
+                  <span className="line-clamp-2 text-sm">{newerArticle.title}</span>
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {olderArticle ? (
+              <Link
+                className="group flex min-h-16 items-center justify-end gap-3 rounded-xl bg-surface/70 p-4 text-right text-foreground transition-colors hover:bg-primary-soft"
+                href={`/blog/${olderArticle.slug}`}
+              >
+                <span>
+                  <small className="mb-0.5 block text-foreground-muted">古い記事</small>
+                  <span className="line-clamp-2 text-sm">{olderArticle.title}</span>
+                </span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
         </main>
-        <aside className="mt-52 hidden w-64 min-w-64 max-w-64 flex-col gap-y-4 px-2 py-6 lg:flex">
+        <aside className="hidden w-64 shrink-0 flex-col gap-y-4 pt-16 lg:flex">
           <AllTagsCard tags={tags} />
-          <div className="sticky top-16">
+          <div className="sticky top-20">
             <TocCard headings={headings} />
           </div>
         </aside>

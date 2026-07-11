@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { zeroWidthSpace } from "@/consts/texts";
 import { calcAboutBirthUptime, domain, logoAsciiArt, name } from "@/features/profile/consts/profile";
 import dayjs from "@/util/dayjs";
@@ -22,22 +23,12 @@ export default function NeofetchLikeProfile() {
     },
     {
       title: "Job",
-      value: "Frontend,App Engineer",
+      value: "Software Engineer",
       type: "text",
     },
     {
       title: "Uptime",
       value: getAboutBirthUptimeStr(),
-      type: "text",
-    },
-    {
-      title: "Main Languages",
-      value: "TypeScript/JavaScript,PHP",
-      type: "text",
-    },
-    {
-      title: "Frameworks",
-      value: "Vue.js,React,Laravel,Flutter,Docker etc.",
       type: "text",
     },
     {
@@ -47,12 +38,12 @@ export default function NeofetchLikeProfile() {
     },
   ];
   return (
-    <div className="flex flex-col flex-nowrap overflow-hidden rounded-2xl border border-gray-500 bg-gray-950 text-gray-200 shadow-sm dark:border-gray-800">
+    <div className="flex flex-col flex-nowrap overflow-hidden rounded-xl border border-white/10 bg-[#050711] text-gray-200 shadow-card">
       {/* タイトルバー */}
-      <div className="border-b border-b-gray-600 bg-primary/45 p-2 dark:border-b-gray-600 dark:bg-primary-dark/25">
+      <div className="border-white/10 border-b bg-[#18283d] px-3 py-2">
         <div className="flex flex-row flex-nowrap items-center justify-between">
           <h2 className="flex flex-row flex-nowrap">
-            <p className="text-sm">Profile</p>
+            <span className="text-gray-300 text-xs tracking-wide">Profile</span>
           </h2>
           <div className="flex flex-row flex-nowrap justify-end">
             <div className="mr-1 size-2 rounded-full bg-green-500" />
@@ -62,9 +53,9 @@ export default function NeofetchLikeProfile() {
         </div>
       </div>
       {/* ターミナル表示部分 */}
-      <div className="flex flex-col flex-nowrap overflow-auto">
-        <div className="flex flex-row flex-nowrap p-2">
-          <p className="text-xs sm:text-base">
+      <div className="flex flex-col flex-nowrap overflow-hidden">
+        <div className="flex flex-row flex-nowrap px-3 pt-3">
+          <p className="text-xs sm:text-sm">
             <span className="text-cyan-300">
               {name}
               {zeroWidthSpace}@{zeroWidthSpace}
@@ -73,13 +64,14 @@ export default function NeofetchLikeProfile() {
             rixia-fetch --all
           </p>
         </div>
-        <div className="flex flex-row flex-nowrap bg-gray-950 px-2 pt-2 pb-4">
+        <div className="flex flex-col bg-[#050711] px-3 pt-3 pb-5 sm:flex-row sm:flex-nowrap">
           {/* ロゴセクション */}
-          <figure className="flex shrink-0 flex-col flex-nowrap items-center justify-center pr-1">
+          <figure className="mb-4 flex w-full shrink-0 flex-col flex-nowrap items-center justify-center sm:mb-0 sm:w-auto sm:pr-1">
             <pre
-              className="font-monospace text-[4px] text-gray-50 sm:text-[6px]"
+              className="text-[5px] text-gray-100 leading-[1.2] sm:text-[6px]"
               role="img"
               aria-label="サイトロゴのアスキーアート"
+              style={{ fontFamily: 'Menlo, Monaco, "Courier New", Consolas, monospace' }}
             >
               {logoAsciiArt.map((line, index) => {
                 return (
@@ -92,7 +84,7 @@ export default function NeofetchLikeProfile() {
             </pre>
           </figure>
           {/* 詳細セクション */}
-          <div className="flex flex-col flex-nowrap pl-2 align-top font-medium text-xs sm:text-base">
+          <div className="flex min-w-0 flex-1 flex-col flex-nowrap align-top font-medium text-xs sm:pl-4 sm:text-sm">
             <p>
               <span className="text-cyan-300">{name}</span>
               {zeroWidthSpace}@{zeroWidthSpace}
@@ -101,14 +93,14 @@ export default function NeofetchLikeProfile() {
             <p>-------------------</p>
             {detailDataset.map((data) => {
               return (
-                <p key={data.title} className="flex flex-row text-nowrap leading-6">
-                  <span className="text-cyan-300">{data.title}: </span>
+                <p key={data.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 leading-6">
+                  <span className="text-cyan-300">{data.title}:</span>
                   {data.type === "link" ? (
-                    <a href={data.value} className="pl-2 underline">
+                    <Link href={data.value} className="min-w-0 break-words underline">
                       {data.value}
-                    </a>
+                    </Link>
                   ) : (
-                    <span className="pl-2">{data.value}</span>
+                    <span className="min-w-0 break-words">{data.value}</span>
                   )}
                 </p>
               );

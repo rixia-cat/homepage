@@ -6,7 +6,7 @@ import { memoryArticles, memoryScribbles } from "./testing/fixtures";
 import { createMemoryRepository } from "./testing/memory-repository";
 
 const getRepository = cache(() => {
-  if (process.env.NODE_ENV !== "production" && process.env.CONTENT_REPOSITORY === "memory") {
+  if (process.env.CONTENT_REPOSITORY === "memory") {
     return createMemoryRepository({ articles: memoryArticles, scribbles: memoryScribbles });
   }
   return createContentfulRepository();

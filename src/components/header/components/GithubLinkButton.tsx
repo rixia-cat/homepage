@@ -8,7 +8,7 @@ export default function GitHubLinkButton() {
     <a
       href={githubLink}
       aria-label="GitHub"
-      className="ransition-all rounded-full border border-gray-500/25 p-2 text-gray-600 duration-300 hover:bg-primary/10 dark:border-gray-700/85 dark:text-gray-300/85 dark:hover:bg-primary-dark/15"
+      className="grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
       target="_blank"
       rel="noopener noreferrer"
     >

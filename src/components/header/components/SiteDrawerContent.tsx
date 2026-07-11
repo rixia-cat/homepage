@@ -20,12 +20,12 @@ const pageLinks: LeadingPageLink[] = [
 export default function SiteDrawerContent() {
   const pathname = usePathname();
   return (
-    <Dialog.Content className="fixed z-drawer h-full w-80 max-w-[calc(100%-2rem)] border-border border-r bg-surface-raised p-2 shadow-overlay">
-      <div className="flex h-14 w-full items-center px-2">
+    <Dialog.Content className="fixed z-drawer h-full w-80 max-w-[calc(100%-2rem)] border-border border-r bg-surface/80 shadow-overlay backdrop-blur-md">
+      <div className="flex h-14 w-full items-center px-4">
         <Dialog.Close asChild>
           <button
             aria-label="サイドドロワーを閉じる"
-            className="mr-2 grid size-11 place-items-center rounded-full border border-border-strong text-foreground hover:bg-primary-soft"
+            className="mr-1 grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
             type="button"
           >
             <XCircle size={ICONSIZE} />

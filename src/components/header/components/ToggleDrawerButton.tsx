@@ -12,7 +12,7 @@ export default function ToggleDrawerButton() {
       <Dialog.Trigger asChild>
         <button
           aria-label="サイドドロワーを表示"
-          className="mr-2 grid size-11 place-items-center rounded-full border border-border-strong text-foreground transition-colors hover:bg-primary-soft md:hidden"
+          className="mr-1 grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary md:hidden"
           type="button"
         >
           <List size={ICONSIZE} />

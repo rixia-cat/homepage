@@ -1,4 +1,4 @@
-import { CalendarDots, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import { CalendarDots } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { ArticleSummary } from "@/content/model";
 import ArticleImageThumbnail from "@/features/article/components/ArticleImageThumbnail";
@@ -17,29 +17,34 @@ export default function ArticleSingleLineList({ articles, andmoreCount }: Articl
           const publishedAtStr = dayjs(article.publishedAt).tz().format("YYYY/MM/DD");
           const updatedAtStr = dayjs(article.updatedAt).tz().format("YYYY/MM/DD");
           return (
-            <li key={article.slug} className="flex flex-col p-2 hover:bg-primary/10 dark:hover:bg-primary-dark/15">
-              <div className="flex flex-row flex-nowrap items-center justify-start">
-                <div className="h-16 max-h-16 min-h-16 w-24 min-w-24 max-w-24">
+            <li
+              key={article.slug}
+              className="group relative flex flex-col border-border/70 border-b p-3 last:border-b-0 hover:bg-primary-soft/70"
+            >
+              <Link
+                aria-label={`${article.title}を読む`}
+                href={`/blog/${article.slug}`}
+                className="absolute inset-0 z-0 rounded-lg focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-[-2px]"
+              />
+              <div className="pointer-events-none relative z-10 flex flex-row flex-nowrap items-center justify-start">
+                <div className="h-16 max-h-16 min-h-16 w-20 min-w-20 max-w-20 overflow-hidden rounded-lg">
                   <ArticleImageThumbnail title={article.title} leadingImage={article.leadingImage} />
                 </div>
 
-                <div className="flex grow flex-wrap py-1 pr-2 pl-3 sm:flex-row sm:flex-nowrap">
-                  <div className="flex w-full flex-col flex-nowrap">
+                <div className="flex min-w-0 grow flex-wrap py-0.5 pr-1 pl-3 sm:flex-row sm:flex-nowrap">
+                  <div className="flex w-full flex-col flex-nowrap sm:min-w-0 sm:flex-1">
                     {/* タイトル */}
-                    <Link
-                      href={`/blog/${article.slug}`}
-                      className="mb-1 line-clamp-2 font-medium text-base text-blueblack hover:underline dark:text-blueblack-dark"
-                    >
+                    <h3 className="mb-1 line-clamp-2 font-semibold text-foreground text-sm transition-colors group-hover:text-primary">
                       {article.title}
-                    </Link>
+                    </h3>
 
                     {/* タグ */}
-                    <div className="my-1 flex flex-nowrap gap-1 overflow-auto">
+                    <div className="pointer-events-auto mt-1.5 flex flex-nowrap gap-1.5 overflow-auto">
                       {article.tags.map((tag) => (
                         <Link
                           key={tag.id}
                           href={`/tags/${tag.id}`}
-                          className="rounded-full border border-chip_border bg-chip_background px-2 py-1 text-xs dark:border-chip_border-dark dark:bg-chip_background-dark"
+                          className="rounded-full bg-primary-soft px-2 py-0.5 text-primary text-xs hover:bg-primary-soft/70"
                         >
                           {tag.label}
                         </Link>
@@ -47,17 +52,18 @@ export default function ArticleSingleLineList({ articles, andmoreCount }: Articl
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-col flex-nowrap justify-center gap-1">
-                    {/* 公開日時 */}
-                    <p className="flex h-6 items-center rounded-full border border-gray-300 px-1.5 text-gray-600 text-xs dark:border-gray-700 dark:text-gray-300">
-                      <CalendarDots size="1.2rem" className="mr-1" />
-                      <span className="align-middle">公開: {publishedAtStr}</span>
+                  <div className="mt-3 flex w-full flex-wrap items-center gap-x-3 gap-y-1 border-border/60 border-t pt-2 text-[0.6875rem] text-foreground-subtle sm:mt-0 sm:w-auto sm:shrink-0 sm:flex-col sm:items-start sm:justify-center sm:gap-y-1 sm:border-t-0 sm:pt-0 sm:pl-3">
+                    <p className="flex items-center gap-1">
+                      <CalendarDots aria-hidden="true" size="0.9rem" />
+                      <span>公開</span>
+                      <time dateTime={article.publishedAt}>{publishedAtStr}</time>
                     </p>
-                    {/* 更新日時 */}
-                    <p className="flex h-6 items-center rounded-full border border-gray-300 px-1.5 text-gray-600 text-xs dark:border-gray-700 dark:text-gray-300">
-                      <Sparkle size="1.2rem" className="mr-1" />
-                      <span className="align-middle">更新: {updatedAtStr}</span>
-                    </p>
+                    {updatedAtStr !== publishedAtStr && (
+                      <p className="flex items-center gap-1">
+                        <span>更新</span>
+                        <time dateTime={article.updatedAt}>{updatedAtStr}</time>
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { codeToHtml } from "shiki";
-import styles from "./CodeBlock.module.css";
+import CodeBlockClient from "./CodeBlockClient";
 
 type ExtractedReactNodeData = {
   text: string;
@@ -61,8 +61,5 @@ export default async function CodeBlock({ children }: { children: ReactNode }) {
     lang: codeLang,
     theme: "one-dark-pro",
   });
-  return (
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: Shiki returns trusted highlighted HTML from article source.
-    <div className={styles.codeBlockContainer} dangerouslySetInnerHTML={{ __html: html }} />
-  );
+  return <CodeBlockClient html={html} language={codeLang} source={extractedData.text} />;
 }

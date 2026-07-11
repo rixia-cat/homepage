@@ -4,7 +4,7 @@ export default function SiteLogoLink() {
   return (
     <Link
       href="/"
-      className="flex min-h-11 flex-row items-center rounded-lg px-1 transition-colors hover:bg-primary-soft"
+      className="flex min-h-11 flex-row items-center rounded-lg px-1 transition-colors hover:bg-primary-soft/70"
     >
       <div className="flex items-center pr-2">
         <Image
@@ -14,10 +14,10 @@ export default function SiteLogoLink() {
           height={80.06085}
           priority={true}
           loading="eager"
-          className="h-8 w-auto"
+          className="h-7 w-auto"
         />
       </div>
-      <span className="text-2xl text-foreground">rixia.dev</span>
+      <span className="font-medium text-foreground text-xl tracking-[0.03em]">rixia.dev</span>
     </Link>
   );
 }

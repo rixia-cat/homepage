@@ -9,7 +9,7 @@ export default function ArticleListView(props: ArticleCardGridViewProps) {
   return (
     <div className="mx-auto w-full">
       <div className="mx-auto">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]">
           {props.articles.map((article) => (
             <ArticleGridCard key={article.slug} article={article} />
           ))}

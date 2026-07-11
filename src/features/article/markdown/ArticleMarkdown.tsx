@@ -20,7 +20,7 @@ type ArticleMarkdownProps = {
 
 export default function ArticleMarkdown({ blogBodyMarkdown }: ArticleMarkdownProps) {
   return (
-    <div className="article-body">
+    <div className="article-body max-w-[var(--article-measure)] text-base text-foreground leading-[var(--article-leading)] md:text-[1.0625rem]">
       <MDXRemote source={blogBodyMarkdown} components={components} options={options} />
     </div>
   );

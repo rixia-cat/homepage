@@ -2,13 +2,10 @@ import SiteLogoLink from "../logo/SiteLogoLink";
 
 export default function Footer() {
   return (
-    <footer
-      id="footer"
-      className="flex w-full border-gray-300 border-t bg-footer_background backdrop-blur-sm dark:border-gray-800 dark:bg-footer_background-dark"
-    >
-      <div className="flex h-20 w-full items-center justify-between px-4">
+    <footer id="footer" className="mt-16 flex w-full border-border/70 border-t bg-footer">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-4 md:px-6">
         <SiteLogoLink />
-        <p className="text-end text-xs sm:text-sm">© rixia. All Rights Reserved.</p>
+        <p className="text-end text-foreground-muted text-xs">© rixia. All Rights Reserved.</p>
       </div>
     </footer>
   );

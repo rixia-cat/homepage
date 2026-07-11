@@ -1,5 +1,6 @@
-import { Book } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenText } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata, ResolvingMetadata } from "next";
+import PageHeading from "@/components/page/PageHeading";
 import { contentRepository } from "@/content";
 import ArticleCardGridView from "@/features/article/grid-view/ArticleCardGridView";
 import AllTagsCard from "@/features/article/tag/components/AllTagsCard";
@@ -25,21 +26,16 @@ export default async function ArticlePage() {
   const [articles, tags] = await Promise.all([contentRepository.listArticles(), contentRepository.listTags()]);
 
   return (
-    <div className="mx-auto flex max-w-full grow justify-center lg:max-w-screen-lg">
-      {/* <aside className="w-64 min-w-64 max-w-64 p-4  border-x-2 hidden lg:block">
-                <h1 className="text-2xl font-bold mb-4">Side</h1>
-            </aside> */}
-
-      <main className="max-w-full grow px-4 py-6 md:max-w-screen-md">
-        <div className="h-14">
-          <h1 className="items-top flex flex-row flex-nowrap">
-            <Book className="mr-2" size="2.3rem" />
-            <span className="font-bold text-2xl text-blueblack dark:text-blueblack-dark"> 記事一覧</span>
-          </h1>
-        </div>
+    <div className="mx-auto flex w-full max-w-5xl grow gap-8 px-4 py-8 md:px-6 md:py-12">
+      <main className="min-w-0 grow">
+        <PageHeading
+          title="記事一覧"
+          description="技術のことと、日々の小さな記録。"
+          icon={<BookOpenText size="1.35rem" />}
+        />
         <ArticleCardGridView articles={articles} />
       </main>
-      <aside className="mt-14 hidden w-64 min-w-64 max-w-64 flex-col gap-y-4 px-2 py-6 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col gap-y-4 pt-[7.75rem] lg:flex">
         <AllTagsCard tags={tags} />
         <ProfileCard />
       </aside>
