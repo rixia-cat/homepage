@@ -9,7 +9,15 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://rixia.dev"),
   title: { default: "rixia.dev", template: "%s | rixia.dev" },
   description: "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。",
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": [
+        { title: "Blog RSS Feed", url: "/blog/feed.xml" },
+        { title: "Scribble RSS Feed", url: "/scribble/feed.xml" },
+      ],
+    },
+  },
   openGraph: {
     title: "rixia.dev",
     description: "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。",

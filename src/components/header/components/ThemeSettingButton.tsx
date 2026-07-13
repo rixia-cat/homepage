@@ -45,18 +45,18 @@ export const ThemeSettingButton = () => {
       case ThemeMode.Light:
         return {
           iconElm: Sun,
-          label: "Light",
+          label: "ライト",
         };
       case ThemeMode.Dark:
         return {
           iconElm: MoonStars,
-          label: "Dark",
+          label: "ダーク",
         };
       case ThemeMode.System: {
         const iconElm = systemTheme === ThemeMode.Dark ? MoonStars : Sun;
         return {
           iconElm: iconElm,
-          label: "System",
+          label: "システム",
         };
       }
       default:
@@ -74,19 +74,19 @@ export const ThemeSettingButton = () => {
         return {
           mode: ThemeMode.Light,
           iconElm: Sun,
-          label: "Light",
+          label: "ライト",
         };
       case ThemeMode.Dark:
         return {
           mode: ThemeMode.Dark,
           iconElm: MoonStars,
-          label: "Dark",
+          label: "ダーク",
         };
       case ThemeMode.System:
         return {
           mode: ThemeMode.System,
           iconElm: CircleHalf,
-          label: "System",
+          label: "システム",
         };
       default:
         return {
@@ -101,7 +101,7 @@ export const ThemeSettingButton = () => {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
         <button
-          className="grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+          className="grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary select-none"
           aria-label="画面テーマを変更"
           type="button"
         >
@@ -111,19 +111,22 @@ export const ThemeSettingButton = () => {
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          className="z-header-popup mx-2 w-40 rounded-xl border border-border bg-surface-raised shadow-overlay"
+          className="z-header-popup mx-2 w-44 rounded-xl border border-border bg-surface-raised shadow-overlay p-1.5"
           sideOffset={2}
         >
-          <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme}>
+          <DropdownMenu.Label className="px-3 pb-2 pt-1.5 text-xs font-medium text-foreground-subtle select-none">
+            テーマ設定
+          </DropdownMenu.Label>
+          <DropdownMenu.RadioGroup value={theme} onValueChange={setTheme} className="flex flex-col gap-1.5">
             {dropdownData.map((data) => (
               <DropdownMenu.RadioItem
                 value={data.mode}
                 key={data.mode}
-                className="flex min-h-11 w-full items-center justify-start radix-state-checked:bg-primary-soft px-4 text-foreground first:rounded-t-xl last:rounded-b-xl hover:bg-primary-soft"
+                className="flex min-h-9 w-full items-center justify-start radix-state-checked:bg-primary-soft px-3 text-sm font-medium text-foreground rounded-lg cursor-pointer focus:outline-none focus-visible:outline-none hover:bg-primary-soft focus:bg-primary-soft"
               >
-                {<data.iconElm size={ICONSIZE} className="mr-2" />} {data.label}
+                {<data.iconElm size={20} className="mr-2" />} {data.label}
                 <DropdownMenu.ItemIndicator className="ml-auto">
-                  <CheckCircle />
+                  <CheckCircle size={20} />
                 </DropdownMenu.ItemIndicator>
               </DropdownMenu.RadioItem>
             ))}

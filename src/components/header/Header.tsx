@@ -1,6 +1,7 @@
 import SiteLogoLink from "../logo/SiteLogoLink";
 import GitHubLinkButton from "./components/GithubLinkButton";
 import LeadingPageLinks from "./components/LeadingPageLinks";
+import { RssDropdownButton } from "./components/RssDropdownButton";
 import { ThemeSettingButton } from "./components/ThemeSettingButton";
 import ToggleDrawerButton from "./components/ToggleDrawerButton";
 
@@ -14,7 +15,8 @@ export const Header = () => {
           <LeadingPageLinks />
         </nav>
         <div className="mx-auto" />
-        <div className="flex gap-x-1">
+        <div className="flex gap-x-2">
+          <RssDropdownButton />
           <GitHubLinkButton />
           <ThemeSettingButton />
         </div>
