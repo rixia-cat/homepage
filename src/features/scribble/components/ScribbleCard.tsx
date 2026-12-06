@@ -23,7 +23,7 @@ export default function ScribbleCard({ scribble }: ScribbleCardProps) {
     <ScribbleDialog scribble={scribble}>
       <button
         type="button"
-        className={`group border-border/70 font-handwrite relative mb-6 inline-block w-full cursor-pointer appearance-none break-inside-avoid rounded-md border-0 border-r border-b bg-transparent p-4 text-left shadow-sm transition-[filter,box-shadow] duration-200 before:-top-4 ${scribbleTapeShapeClass} hover:shadow-card focus-visible:outline-primary hover:brightness-105 focus-visible:outline-2 ${visualClasses.card}`}
+        className={`group border-border/70 font-handwrite relative mb-6 block w-full cursor-pointer appearance-none break-inside-avoid rounded-md border-0 border-r border-b bg-transparent p-4 text-left shadow-sm transition-[filter,box-shadow] duration-200 before:-top-4 ${scribbleTapeShapeClass} hover:shadow-card focus-visible:outline-primary hover:brightness-105 focus-visible:outline-2 ${visualClasses.card}`}
       >
         <span className="flex flex-col">
           <span className="border-border-strong/55 text-foreground/90 group-hover:text-primary mb-2 border-b-2 pb-2 text-base font-bold transition-colors">
