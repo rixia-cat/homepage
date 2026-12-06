@@ -2,7 +2,7 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import type { ArticleDetail, ArticleSummary, Scribble, TagSummary } from "./model";
 import { tagIdFromLabel } from "./tags";
 
-const includeDrafts = process.env.INCLUDE_DRAFTS === "true";
+const includeDrafts = import.meta.env.DEV || process.env.INCLUDE_DRAFTS === "true";
 
 type BlogEntry = CollectionEntry<"blog">;
 type ScribbleEntry = CollectionEntry<"scribble">;

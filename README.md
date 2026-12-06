@@ -30,7 +30,7 @@ npm run migrate:contentful  # 旧 Contentful からの一度きりの移行（.e
 - 記事: `src/content/blog/<slug>/index.md`（frontmatter: title / description / slug / publishedAt / updatedAt / tags / leadingImage / leadingImageAlt / draft）
 - メモ: `src/content/scribble/<id>.md`（frontmatter: title / createdAt / updatedAt）
 - 画像: `src/content/blog/<slug>/img/`（記事からは `./img/<file>` の相対パスで参照。ビルド時に最適化される）
-- 下書き: `draft: true` は本番ビルドから除外。`INCLUDE_DRAFTS=true` で含める（Vercel の Preview 用）
+- 下書き: `draft: true` は本番ビルドから除外。`npm run dev` 中または `INCLUDE_DRAFTS=true` で含める（Vercel の Preview 用）。未公開の下書きは `.gitignore` 対象の `src/content/blog/_drafts/<slug>/` に置き、公開時に `src/content/blog/<slug>/` へ移動して運用できる
 - 編集 UI は Pages CMS（`/.pages.yml` の設定で pagescms.org から利用）
 
 ## デプロイ

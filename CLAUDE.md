@@ -35,7 +35,7 @@ Lint / format は Biome（`biome.json`）。ESLint は使わない。`.astro` �
 - `src/content/tags.ts` — タグの表示ラベル → URL slug 変換。`TAG_SLUG_OVERRIDES` で旧ContentfulのタグIDを維持する
 - `src/content/blog/<slug>/index.md` / `src/content/scribble/*.md` — コンテンツ本体
 
-日付は ISO 文字列としてモデルへ渡し、表示整形は `src/util/dayjs.ts` で行う。記事は publishedAt 降順、Scribble は updatedAt 降順にリポジトリで並べる。`draft: true` の記事は本番ビルドから除外され、`INCLUDE_DRAFTS=true` のときだけ含まれる。
+日付は ISO 文字列としてモデルへ渡し、表示整形は `src/util/dayjs.ts` で行う。記事は publishedAt 降順、Scribble は updatedAt 降順にリポジトリで並べる。`draft: true` の記事は本番ビルドから除外され、`astro dev` 中または `INCLUDE_DRAFTS=true` のときだけ含まれる。未公開の下書きは `.gitignore` 対象の `src/content/blog/_drafts/<slug>/` に置くこともでき、公開時に `src/content/blog/<slug>/` へ移動する。
 
 ### ディレクトリ構成
 

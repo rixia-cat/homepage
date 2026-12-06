@@ -42,3 +42,6 @@ yarn-error.log*
 # Local implementation briefs and design work packages
 /docs/
 .commandcode/
+
+# Local blog drafts (not committed until moved to src/content/blog/<slug>/)
+src/content/blog/_drafts/
