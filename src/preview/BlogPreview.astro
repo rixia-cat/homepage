@@ -1,0 +1,22 @@
+---
+import type { TagSummary } from "@/content/model";
+import ArticleDetailView, { type ArticleViewData } from "@/features/article/components/ArticleDetailView.astro";
+import type { ArticleHeading } from "@/features/article/toc/headings";
+import { domain } from "@/features/profile/consts/profile";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  article: ArticleViewData;
+  headings: ArticleHeading[];
+  tags: TagSummary[];
+  bodyHtml: string;
+}
+
+const { article, headings, tags, bodyHtml } = Astro.props;
+---
+
+<BaseLayout title={`${article.title} - ${domain}`} description={article.description} ogType="article">
+  <ArticleDetailView article={article} headings={headings} tags={tags}>
+    <Fragment set:html={bodyHtml} />
+  </ArticleDetailView>
+</BaseLayout>

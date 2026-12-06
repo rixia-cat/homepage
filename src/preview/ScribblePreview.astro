@@ -1,0 +1,64 @@
+---
+import { Note } from "@phosphor-icons/react/dist/ssr";
+import { Font } from "astro:assets";
+import PageHeading from "@/components/page/PageHeading.astro";
+import type { Scribble } from "@/content/model";
+import ProfileCard from "@/features/profile/components/ProfileCard.astro";
+import ScribbleCard from "@/features/scribble/components/ScribbleCard";
+import { getScribbleVisualClasses, scribbleTapeShapeClass } from "@/features/scribble/components/scribblePaperStyles";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import dayjs from "@/util/dayjs";
+
+interface Props {
+  scribble: Scribble;
+}
+
+const { scribble } = Astro.props;
+const visualClasses = getScribbleVisualClasses(scribble.id);
+const updatedAtLabel = dayjs(scribble.updatedAt).tz().format("YYYY/MM/DD HH:mm");
+---
+
+<BaseLayout title="scribble - rixia.dev" description="とりとめのないメモ・雑記">
+  <Fragment slot="head"><Font cssVariable="--font-zen-kurenaido" /></Fragment>
+  <div class="mx-auto flex w-full max-w-5xl gap-8 px-4 py-8 md:px-6 md:py-12">
+    <main class="min-w-0 grow">
+      <PageHeading title="Scribbles" description="とりとめのないメモ・雑記">
+        <Note size="1.35rem" slot="icon" />
+      </PageHeading>
+
+      <div class="grid gap-8 md:grid-cols-2 md:items-start">
+        <section aria-label="カードプレビュー" class="pt-4">
+          <h2 class="mb-4 font-semibold text-foreground-muted text-xs tracking-wider uppercase">Card</h2>
+          <div class="max-w-xs">
+            <ScribbleCard scribble={scribble} />
+          </div>
+        </section>
+
+        <section aria-label="全文プレビュー" class="pt-4">
+          <h2 class="mb-4 font-semibold text-foreground-muted text-xs tracking-wider uppercase">Full Note</h2>
+          <article class={`relative ${scribbleTapeShapeClass} before:-top-4 ${visualClasses.tape}`}>
+            <div
+              class={`border-border/70 font-handwrite shadow-overlay relative rounded-md border-r border-b p-5 backdrop-blur-sm sm:p-6 ${visualClasses.dialog}`}
+            >
+              <h3 class="border-border-strong/55 text-foreground/90 mb-2 border-b-2 pb-2 text-lg font-bold">
+                {scribble.title}
+              </h3>
+              <div class="text-foreground/85 mt-4 text-base leading-7 break-words whitespace-pre-wrap">
+                {scribble.body}
+              </div>
+              <time
+                datetime={scribble.updatedAt}
+                class="border-border-strong/45 text-foreground-muted mt-5 block border-t pt-3 font-sans text-xs"
+              >
+                {updatedAtLabel}
+              </time>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+    <aside class="hidden w-64 shrink-0 flex-col gap-y-4 pt-[7rem] lg:flex">
+      <ProfileCard />
+    </aside>
+  </div>
+</BaseLayout>

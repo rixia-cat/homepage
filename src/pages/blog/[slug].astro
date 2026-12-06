@@ -1,22 +1,9 @@
 ---
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUUpLeft,
-  CalendarDots,
-  Clock,
-  Sparkle,
-} from "@phosphor-icons/react/dist/ssr";
-import ReadingProgress from "@/components/floating-action/ReadingProgress.tsx";
 import { getArticleRenderContext, listArticles, listTags } from "@/content/repository";
-import LeadingSection from "@/features/article/leading/LeadingSection.astro";
-import AllTagsCard from "@/features/article/tag/components/AllTagsCard.astro";
-import TocCard from "@/features/article/toc/TocCard.astro";
+import ArticleDetailView from "@/features/article/components/ArticleDetailView.astro";
 import { toArticleHeadings } from "@/features/article/toc/headings";
-import { readingTimeMinutes } from "@/features/article/utils/reading-time";
 import { domain } from "@/features/profile/consts/profile";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import dayjs from "@/util/dayjs";
 
 export async function getStaticPaths() {
   const articles = await listArticles();
@@ -36,126 +23,21 @@ if (!context) {
 
 const { article, headings: rawHeadings, Content } = context;
 const headings = toArticleHeadings(rawHeadings);
-const publishedAt = dayjs(article.publishedAt).tz().format("YYYY/MM/DD");
-const updatedAt = dayjs(article.updatedAt).tz().format("YYYY/MM/DD");
-const readingTime = readingTimeMinutes(article.body);
 const articleIndex = articles.findIndex((candidate) => candidate.slug === article.slug);
 const newerArticle = articleIndex > 0 ? articles[articleIndex - 1] : null;
 const olderArticle = articleIndex >= 0 && articleIndex < articles.length - 1 ? articles[articleIndex + 1] : null;
 ---
 
 <BaseLayout title={`${article.title} - ${domain}`} description={article.description} ogType="article">
-  <div>
-    <div class="mx-auto flex w-full max-w-5xl grow gap-8 px-4 pt-4 pb-6 md:px-6 md:pt-6 md:pb-8">
-      <main class="min-w-0 grow lg:max-w-[46rem]">
-        <a
-          href="/blog"
-          class="group -ml-2 mb-5 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 font-medium text-foreground-muted text-sm transition-colors hover:bg-primary-soft/80 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-        >
-          <ArrowUUpLeft className="transition-transform group-hover:-translate-x-0.5" size="1.1rem" />
-          <span>記事一覧へ</span>
-        </a>
-
-        <LeadingSection leadingImage={article.leadingImage} title={article.title} description={article.description} />
-
-        <div class="mt-5 flex flex-row flex-wrap items-center gap-x-4 gap-y-2 text-foreground-muted text-sm">
-          <p class="flex items-center gap-1.5">
-            <CalendarDots aria-hidden="true" size="1.1rem" />
-            <span>公開</span>
-            <time datetime={article.publishedAt}>{publishedAt}</time>
-          </p>
-          <p class="flex items-center gap-1.5">
-            <Sparkle aria-hidden="true" size="1.1rem" />
-            <span>更新</span>
-            <time datetime={article.updatedAt}>{updatedAt}</time>
-          </p>
-          <p class="flex items-center gap-1.5">
-            <Clock aria-hidden="true" size="1.1rem" />
-            <span>{readingTime}分で読めます</span>
-          </p>
-        </div>
-
-        <div class="mt-3 mb-8 flex flex-row flex-wrap justify-start gap-1.5">
-          {
-            article.tags.map((tag) => (
-              <a
-                href={`/tags/${tag.id}`}
-                class="rounded-full bg-primary-soft px-2.5 py-1 text-primary text-xs transition-colors hover:bg-primary/15"
-              >
-                {tag.label}
-              </a>
-            ))
-          }
-        </div>
-
-        {
-          headings.length > 0 && (
-            <details class="group mb-8 rounded-xl border border-border/80 bg-surface/60 px-4 py-3 lg:hidden">
-              <summary class="cursor-pointer font-medium text-foreground text-sm marker:text-primary">目次</summary>
-              <ol class="mt-3 space-y-2 text-sm">
-                {headings.map((heading) => (
-                  <li class={heading.level === 3 ? "ml-4" : ""}>
-                    <a class="text-foreground-muted hover:text-primary hover:underline" href={`#${heading.id}`}>
-                      {heading.label}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          )
-        }
-
-        <div class="article-body">
-          <Content />
-        </div>
-
-        <nav
-          aria-label="記事ナビゲーション"
-          class="mt-14 grid max-w-[var(--article-measure)] gap-3 border-t border-border/70 pt-7 sm:grid-cols-2"
-        >
-          {
-            newerArticle ? (
-              <a
-                class="group flex min-h-16 items-center gap-3 rounded-xl bg-surface/70 p-4 text-foreground transition-colors hover:bg-primary-soft"
-                href={`/blog/${newerArticle.slug}`}
-              >
-                <ArrowLeft aria-hidden="true" />
-                <span>
-                  <small class="mb-0.5 block text-foreground-muted">新しい記事</small>
-                  <span class="line-clamp-2 text-sm">{newerArticle.title}</span>
-                </span>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-          {
-            olderArticle ? (
-              <a
-                class="group flex min-h-16 items-center justify-end gap-3 rounded-xl bg-surface/70 p-4 text-right text-foreground transition-colors hover:bg-primary-soft"
-                href={`/blog/${olderArticle.slug}`}
-              >
-                <span>
-                  <small class="mb-0.5 block text-foreground-muted">古い記事</small>
-                  <span class="line-clamp-2 text-sm">{olderArticle.title}</span>
-                </span>
-                <ArrowRight aria-hidden="true" />
-              </a>
-            ) : (
-              <span />
-            )
-          }
-        </nav>
-      </main>
-      <aside class="hidden w-64 shrink-0 flex-col gap-y-4 pt-16 lg:flex">
-        <AllTagsCard tags={tags} />
-        <div class="sticky top-20">
-          <TocCard headings={headings} />
-        </div>
-      </aside>
-    </div>
-    <ReadingProgress client:idle />
-  </div>
+  <ArticleDetailView
+    article={article}
+    headings={headings}
+    tags={tags}
+    newerArticle={newerArticle}
+    olderArticle={olderArticle}
+  >
+    <Content />
+  </ArticleDetailView>
 </BaseLayout>
 
 <script>

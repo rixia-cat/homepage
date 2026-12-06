@@ -1,17 +1,25 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
-import type { ContentImage } from "@/content/model";
+
+export type LeadingImage = {
+  src: ImageMetadata | string;
+  alt: string;
+};
 
 interface Props {
-  leadingImage: ContentImage | null;
+  leadingImage: LeadingImage | null;
   title: string;
   description: string;
 }
 
 const { leadingImage, title, description } = Astro.props;
 const alt = leadingImage?.alt || `${title}のイメージ画像`;
-const source = leadingImage?.src.src.toLowerCase() ?? "";
-const isPassthrough = source.endsWith(".svg") || source.endsWith(".gif");
+const resolvedSrc = typeof leadingImage?.src === "string" ? leadingImage.src : (leadingImage?.src.src ?? "");
+const source = resolvedSrc.toLowerCase();
+const isPassthrough = typeof leadingImage?.src === "string" || source.endsWith(".svg") || source.endsWith(".gif");
+const passthroughSrc = leadingImage && isPassthrough ? resolvedSrc : null;
+const imageMetadata = leadingImage && typeof leadingImage.src !== "string" ? leadingImage.src : null;
 ---
 
 <header class="flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-surface/70 shadow-sm">
@@ -25,24 +33,26 @@ const isPassthrough = source.endsWith(".svg") || source.endsWith(".gif");
   {
     leadingImage && (
       <div class="relative order-first h-40 overflow-hidden border-b border-border/60 bg-surface-muted sm:h-52 lg:h-56">
-        {isPassthrough ? (
+        {passthroughSrc !== null ? (
           <img
-            src={leadingImage.src.src}
+            src={passthroughSrc}
             alt={alt}
             class={`h-full w-full ${source.endsWith(".svg") ? "object-contain p-7" : "object-cover"}`}
             loading="eager"
             decoding="async"
           />
         ) : (
-          <Image
-            src={leadingImage.src}
-            alt={alt}
-            widths={[640, 1024, 1472]}
-            sizes="(max-width: 1024px) 100vw, 46rem"
-            quality={85}
-            priority
-            class="h-full w-full object-cover"
-          />
+          imageMetadata && (
+            <Image
+              src={imageMetadata}
+              alt={alt}
+              widths={[640, 1024, 1472]}
+              sizes="(max-width: 1024px) 100vw, 46rem"
+              quality={85}
+              priority
+              class="h-full w-full object-cover"
+            />
+          )
         )}
       </div>
     )
