@@ -1,0 +1,16 @@
+---
+import SiteLogoLink from "../logo/SiteLogoLink.astro";
+---
+
+<footer id="footer" class="mt-16 flex w-full border-t border-border/70 bg-footer">
+  <div
+    class="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-3 px-4 py-5 sm:h-16 sm:flex-row sm:py-0 md:px-6"
+  >
+    <SiteLogoLink />
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-foreground-muted text-xs sm:justify-end">
+      <a href="/llms.txt" class="underline-offset-4 transition-colors hover:text-primary hover:underline">llms.txt</a>
+      <span aria-hidden="true" class="text-border-strong">·</span>
+      <p class="text-center sm:text-end">© rixia. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>

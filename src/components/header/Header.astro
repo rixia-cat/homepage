@@ -1,0 +1,30 @@
+---
+import SiteLogoLink from "@/components/logo/SiteLogoLink.astro";
+import { normalizePath } from "@/lib/url";
+import GithubLinkButton from "./components/GithubLinkButton.astro";
+import LeadingPageLinks from "./components/LeadingPageLinks.astro";
+import RssMenu from "./components/RssMenu.tsx";
+import SiteDrawer from "./components/SiteDrawer.tsx";
+import ThemeMenu from "./components/ThemeMenu.tsx";
+
+const currentPath = normalizePath(Astro.url.pathname);
+---
+
+<header
+  transition:persist
+  class="sticky top-0 left-0 z-header flex h-14 w-full border-b border-border/70 bg-header/84 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-full w-full max-w-5xl items-center justify-between px-4">
+    <SiteDrawer currentPath={currentPath} client:load />
+    <SiteLogoLink />
+    <nav aria-label="メインナビゲーション" class="ml-8 hidden md:flex">
+      <LeadingPageLinks />
+    </nav>
+    <div class="mx-auto"></div>
+    <div class="flex gap-x-2">
+      <RssMenu client:load />
+      <GithubLinkButton />
+      <ThemeMenu client:load />
+    </div>
+  </div>
+</header>

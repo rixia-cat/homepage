@@ -5,7 +5,7 @@ const port = 3101;
 export default defineConfig({
   testDir: "./e2e",
   use: {
-    baseURL: `http://127.0.0.1:${port}`,
+    baseURL: `http://localhost:${port}`,
     trace: "retain-on-failure",
   },
   projects: [
@@ -13,7 +13,7 @@ export default defineConfig({
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
-    command: `WATCHPACK_POLLING=true CONTENT_REPOSITORY=memory next dev --webpack --port ${port}`,
+    command: `npm run build && npx astro preview --port ${port} --ignore-lock`,
     port,
     reuseExistingServer: !process.env.CI,
   },

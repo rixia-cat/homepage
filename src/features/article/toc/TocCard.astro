@@ -1,0 +1,18 @@
+---
+import { BookOpenText } from "@phosphor-icons/react/dist/ssr";
+import type { ArticleHeading } from "./headings";
+import TocLinks from "./TocLinks.tsx";
+
+interface Props {
+  headings: ArticleHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<section class="w-full rounded-xl border border-border/80 bg-surface/60 p-4" aria-labelledby="toc-title">
+  <h2 id="toc-title" class="flex items-center gap-2 font-semibold text-foreground text-sm tracking-wide">
+    <BookOpenText aria-hidden="true" className="text-primary" size="1.15rem" /> 目次
+  </h2>
+  <TocLinks headings={headings} client:idle />
+</section>

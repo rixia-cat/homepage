@@ -1,0 +1,31 @@
+---
+import { Hash } from "@phosphor-icons/react/dist/ssr";
+import PageHeading from "@/components/page/PageHeading.astro";
+import { listTags } from "@/content/repository";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const tags = await listTags();
+---
+
+<BaseLayout title="タグ一覧" description="ブログ記事のタグ一覧">
+  <main class="mx-auto w-full max-w-5xl px-4 py-8 md:px-6 md:py-12">
+    <PageHeading title="タグ一覧" description="記事をテーマから探せます。">
+      <Hash size="1.35rem" slot="icon" />
+    </PageHeading>
+    <ul class="flex flex-wrap gap-3">
+      {
+        tags.map((tag) => (
+          <li>
+            <a
+              class="inline-flex min-h-11 items-center rounded-full border border-chip-border bg-surface-muted px-3 text-foreground text-sm hover:bg-primary-soft"
+              href={`/tags/${tag.id}`}
+            >
+              {tag.label}
+              <span class="ml-2 text-foreground-muted">{tag.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>

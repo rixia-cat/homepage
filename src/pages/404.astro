@@ -1,0 +1,12 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 Not Found" description="404 Not Found">
+  <main class="mx-auto flex min-h-[50vh] w-full max-w-5xl flex-col items-center justify-center gap-4 px-4 text-center">
+    <p class="text-foreground-muted text-sm">404</p>
+    <h1 class="font-bold text-3xl text-foreground">探しているページは見つかりませんでした</h1>
+    <p class="text-foreground-muted">URLをご確認いただくか、ホームからお探しください。</p>
+    <a class="rounded-md border border-primary px-4 py-2 text-primary hover:bg-primary-soft" href="/">ホームへ戻る</a>
+  </main>
+</BaseLayout>

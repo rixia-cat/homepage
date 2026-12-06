@@ -1,8 +1,13 @@
+import type { ImageMetadata } from "astro";
+
 export type ContentImage = {
-  url: string;
+  src: ImageMetadata;
   alt: string;
-  width?: number;
-  height?: number;
+};
+
+export type ArticleTag = {
+  id: string;
+  label: string;
 };
 
 export type TagSummary = {
@@ -18,7 +23,7 @@ export type ArticleSummary = {
   publishedAt: string;
   updatedAt: string;
   leadingImage: ContentImage | null;
-  tags: Array<Pick<TagSummary, "id" | "label">>;
+  tags: ArticleTag[];
 };
 
 export type ArticleDetail = ArticleSummary & {

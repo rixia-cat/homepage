@@ -1,10 +1,24 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true,
     "defaultBranch": "main"
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules/",
+      "!**/dist/",
+      "!**/.astro/",
+      "!**/.next/",
+      "!**/*.astro",
+      "!**/public",
+      "!**/*.svg",
+      "!**/test-results/",
+      "!**/playwright-report/"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -24,7 +38,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "complexity": {
         "noBannedTypes": "error",
         "noUselessTypeConstraint": "error",
@@ -49,18 +63,19 @@
         "noArrayIndexKey": "warn"
       },
       "nursery": {
-        "useSortedClasses": "error"
+        "useTailwindSortedClasses": "error"
       }
     },
     "includes": [
       "**",
       "!**/node_modules/",
-      "!**/.next/",
-      "!**/out/",
-      "!**/public/",
-      "!**/tailwind.config.ts",
-      "!**/eslint.js",
-      "!**/generated/**"
+      "!**/dist/",
+      "!**/.astro/",
+      "!**/*.astro",
+      "!**/public/**",
+      "!**/*.svg",
+      "!**/test-results/",
+      "!**/playwright-report/"
     ]
   },
   "javascript": {
