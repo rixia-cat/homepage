@@ -1,0 +1,11 @@
+---
+import { listArticles } from "@/content/repository";
+import ArticleSingleLineListView from "@/features/article/recent-list/components/ArticleSingleLineListView.astro";
+
+const MAX_SHOW_COUNT = 10;
+const allArticles = await listArticles();
+const articles = allArticles.slice(0, MAX_SHOW_COUNT);
+const andmoreCount = Math.max(allArticles.length - MAX_SHOW_COUNT, 0);
+---
+
+<ArticleSingleLineListView articles={articles} andmoreCount={andmoreCount} />

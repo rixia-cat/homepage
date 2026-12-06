@@ -1,12 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { extractArticleHeadings } from "./headings";
+import { toArticleHeadings } from "./headings";
 
-describe("extractArticleHeadings", () => {
-  it("creates stable ids for Japanese and duplicate headings", () => {
-    expect(extractArticleHeadings("# タイトル\n\n## はじめに\n\n### 詳細\n\n## はじめに")).toEqual([
-      { id: "はじめに", label: "はじめに", level: 2 },
-      { id: "詳細", label: "詳細", level: 3 },
-      { id: "はじめに-1", label: "はじめに", level: 2 },
+describe("toArticleHeadings", () => {
+  it("keeps only h2 and h3 headings", () => {
+    const headings = toArticleHeadings([
+      { depth: 1, slug: "title", text: "タイトル" },
+      { depth: 2, slug: "section", text: "セクション" },
+      { depth: 3, slug: "subsection", text: "サブセクション" },
+      { depth: 4, slug: "detail", text: "詳細" },
     ]);
+
+    expect(headings).toEqual([
+      { id: "section", label: "セクション", level: 2 },
+      { id: "subsection", label: "サブセクション", level: 3 },
+    ]);
+  });
+
+  it("returns an empty list when no heading matches", () => {
+    expect(toArticleHeadings([])).toEqual([]);
   });
 });

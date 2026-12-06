@@ -1,0 +1,86 @@
+---
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import Footer from "@/components/footer/Footer.astro";
+import Header from "@/components/header/Header.astro";
+import { normalizePath } from "@/lib/url";
+import "../styles/globals.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: string;
+}
+
+const { title, description = "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。", ogType = "website" } =
+  Astro.props;
+
+const siteName = "rixia.dev";
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+
+const normalizedPath = normalizePath(Astro.url.pathname);
+const canonical = new URL(normalizedPath, Astro.site).href;
+const ogImage = new URL("/opengraph-image.png", Astro.site).href;
+const twitterImage = new URL("/twitter-image.png", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="ja" class="font-sans" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={twitterImage} />
+    <link rel="alternate" type="application/rss+xml" title="Blog RSS Feed" href="/blog/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Scribble RSS Feed" href="/scribble/feed.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+    <ClientRouter />
+    <Font cssVariable="--font-m-plus-2" preload={[{ subset: "latin" }]} />
+    <Font cssVariable="--font-nunito" preload />
+    <Font cssVariable="--font-urbanist" preload />
+    <script is:inline>
+      const applyTheme = () => {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = stored === "dark" || (stored !== "light" && prefersDark);
+        document.documentElement.classList.toggle("dark", isDark);
+      };
+
+      const syncCurrentNavLink = () => {
+        const current = location.pathname.replace(/\/+$/, "") || "/";
+        for (const link of document.querySelectorAll("a[data-nav-link]")) {
+          const target = new URL(link.getAttribute("href"), location.origin).pathname.replace(/\/+$/, "") || "/";
+          if (target === current) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        }
+      };
+
+      document.addEventListener("astro:page-load", syncCurrentNavLink);
+      document.addEventListener("astro:after-swap", applyTheme);
+      applyTheme();
+      syncCurrentNavLink();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <div class="flex-1"><slot /></div>
+    <Footer />
+  </body>
+</html>

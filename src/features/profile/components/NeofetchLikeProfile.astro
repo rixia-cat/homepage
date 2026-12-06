@@ -1,0 +1,71 @@
+---
+import { zeroWidthSpace } from "@/consts/texts";
+import { calcAboutBirthUptime, domain, logoAsciiArt, name } from "@/features/profile/consts/profile";
+import dayjs from "@/util/dayjs";
+
+const uptime = calcAboutBirthUptime(dayjs());
+
+const detailDataset = [
+  { title: "Name (ja_JP)", value: "りーしゃ", type: "text" as const },
+  { title: "Job", value: "Software Engineer", type: "text" as const },
+  { title: "Uptime", value: `(about) ${uptime.year} years , ${uptime.month} months `, type: "text" as const },
+  { title: "More", value: "/about", type: "link" as const },
+];
+---
+
+<div class="flex flex-col flex-nowrap overflow-hidden rounded-xl border border-white/10 bg-[#050711] text-gray-200 shadow-card">
+  <div class="border-b border-white/10 bg-[#18283d] px-3 py-2">
+    <div class="flex flex-row flex-nowrap items-center justify-between">
+      <h2 class="flex flex-row flex-nowrap">
+        <span class="text-gray-300 text-xs tracking-wide">Profile</span>
+      </h2>
+      <div class="flex flex-row flex-nowrap justify-end">
+        <div class="mr-1 size-2 rounded-full bg-green-500"></div>
+        <div class="mr-1 size-2 rounded-full bg-yellow-500"></div>
+        <div class="mr-1 size-2 rounded-full bg-red-500"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col flex-nowrap overflow-hidden">
+    <div class="flex flex-row flex-nowrap px-3 pt-3">
+      <p class="text-xs sm:text-sm">
+        <span class="text-cyan-300">
+          {name}{zeroWidthSpace}@{zeroWidthSpace}{domain}: ${" "}
+        </span>
+        rixia-fetch --all
+      </p>
+    </div>
+    <div class="flex flex-col bg-[#050711] px-3 pt-3 pb-5 sm:flex-row sm:flex-nowrap">
+      <figure class="mb-4 flex w-full shrink-0 flex-col flex-nowrap items-center justify-center sm:mb-0 sm:w-auto sm:pr-1">
+        <pre
+          class="text-[5px] text-gray-100 leading-[1.2] sm:text-[6px]"
+          role="img"
+          aria-label="サイトロゴのアスキーアート"
+          style='font-family: Menlo, Monaco, "Courier New", Consolas, monospace'
+        >{logoAsciiArt.map((line) => <span class="block whitespace-pre-wrap">{line}</span>)}</pre>
+      </figure>
+      <div class="flex min-w-0 flex-1 flex-col flex-nowrap align-top font-medium text-xs sm:pl-4 sm:text-sm">
+        <p>
+          <span class="text-cyan-300">{name}</span>{zeroWidthSpace}@{zeroWidthSpace}<span class="text-cyan-300"
+            >{domain}</span
+          >
+        </p>
+        <p>-------------------</p>
+        {
+          detailDataset.map((data) => (
+            <p class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 leading-6">
+              <span class="text-cyan-300">{data.title}:</span>
+              {data.type === "link" ? (
+                <a href={data.value} class="min-w-0 break-words underline">
+                  {data.value}
+                </a>
+              ) : (
+                <span class="min-w-0 break-words">{data.value}</span>
+              )}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

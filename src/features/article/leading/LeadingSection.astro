@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import type { ContentImage } from "@/content/model";
+
+interface Props {
+  leadingImage: ContentImage | null;
+  title: string;
+  description: string;
+}
+
+const { leadingImage, title, description } = Astro.props;
+const alt = leadingImage?.alt || `${title}のイメージ画像`;
+const source = leadingImage?.src.src.toLowerCase() ?? "";
+const isPassthrough = source.endsWith(".svg") || source.endsWith(".gif");
+---
+
+<header class="flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-surface/70 shadow-sm">
+  <div class="flex min-w-0 flex-col justify-center px-5 py-7 sm:px-7 sm:py-8">
+    <h1 class="text-wrap-pretty font-semibold text-2xl text-foreground leading-tight tracking-tight sm:text-3xl">
+      {title}
+    </h1>
+    <p class="mt-4 max-w-2xl text-foreground-muted text-sm leading-relaxed sm:text-base">{description}</p>
+  </div>
+
+  {
+    leadingImage && (
+      <div class="relative order-first h-40 overflow-hidden border-b border-border/60 bg-surface-muted sm:h-52 lg:h-56">
+        {isPassthrough ? (
+          <img
+            src={leadingImage.src.src}
+            alt={alt}
+            class={`h-full w-full ${source.endsWith(".svg") ? "object-contain p-7" : "object-cover"}`}
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <Image
+            src={leadingImage.src}
+            alt={alt}
+            widths={[640, 1024, 1472]}
+            sizes="(max-width: 1024px) 100vw, 46rem"
+            quality={85}
+            priority
+            class="h-full w-full object-cover"
+          />
+        )}
+      </div>
+    )
+  }
+</header>

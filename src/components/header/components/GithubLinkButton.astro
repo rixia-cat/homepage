@@ -1,0 +1,14 @@
+---
+import { GithubLogo } from "@phosphor-icons/react/dist/ssr";
+import { githubLink } from "@/features/profile/consts/profile";
+---
+
+<a
+  href={githubLink}
+  aria-label="GitHub"
+  class="grid size-10 place-items-center rounded-full border border-border-strong/70 text-foreground-muted transition-colors select-none hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <GithubLogo size="24px" aria-hidden="true" />
+</a>

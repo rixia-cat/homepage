@@ -1,0 +1,18 @@
+---
+import type { ArticleSummary } from "@/content/model";
+import ArticleGridCard from "@/features/article/grid-view/ArticleGridCard.astro";
+
+interface Props {
+  articles: ArticleSummary[];
+}
+
+const { articles } = Astro.props;
+---
+
+<div class="mx-auto w-full">
+  <div class="mx-auto">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]">
+      {articles.map((article) => <ArticleGridCard article={article} />)}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+---
+import { normalizePath } from "@/lib/url";
+import { leadingPageLinks } from "../consts/leading-pages";
+
+const currentPath = normalizePath(Astro.url.pathname);
+---
+
+<ul class="flex flex-row items-center gap-1">
+  {
+    leadingPageLinks.map((pageLink) => (
+      <li>
+        <a
+          href={pageLink.url}
+          data-nav-link
+          aria-current={currentPath === pageLink.url ? "page" : undefined}
+          class="relative flex min-h-10 items-center rounded-lg px-3 text-foreground-muted text-sm tracking-[0.08em] transition-colors after:absolute after:right-3 after:bottom-1 after:left-3 after:h-px after:origin-center after:scale-x-0 after:bg-primary after:transition-transform hover:bg-primary-soft/70 hover:text-foreground aria-[current=page]:text-primary aria-[current=page]:after:scale-x-100"
+        >
+          <span>{pageLink.label}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
