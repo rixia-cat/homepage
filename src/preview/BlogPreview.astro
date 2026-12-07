@@ -15,7 +15,7 @@ interface Props {
 const { article, headings, tags, bodyHtml } = Astro.props;
 ---
 
-<BaseLayout title={`${article.title} - ${domain}`} description={article.description} ogType="article">
+<BaseLayout chrome={false} title={`${article.title} - ${domain}`} description={article.description} ogType="article">
   <ArticleDetailView article={article} headings={headings} tags={tags}>
     <Fragment set:html={bodyHtml} />
   </ArticleDetailView>
