@@ -10,9 +10,11 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: string;
+  /** false: ヘッダー/フッター/ページ遷移を出さず本文のみ描画する（エディタのプレビュー用） */
+  chrome?: boolean;
 }
 
-const { title, description = "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。", ogType = "website" } =
+const { title, description = "rixiaの個人サイト・ブログ。技術系の記事や日常のことを書いています。", ogType = "website", chrome = true } =
   Astro.props;
 
 const siteName = "rixia.dev";
@@ -47,7 +49,7 @@ const twitterImage = new URL("/twitter-image.png", Astro.site).href;
     <link rel="alternate" type="application/rss+xml" title="Blog RSS Feed" href="/blog/feed.xml" />
     <link rel="alternate" type="application/rss+xml" title="Scribble RSS Feed" href="/scribble/feed.xml" />
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
-    <ClientRouter />
+    {chrome && <ClientRouter />}
     <Font cssVariable="--font-m-plus-2" preload={[{ subset: "latin" }]} />
     <Font cssVariable="--font-nunito" preload />
     <Font cssVariable="--font-urbanist" preload />
@@ -79,8 +81,8 @@ const twitterImage = new URL("/twitter-image.png", Astro.site).href;
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
-    <Header />
+    {chrome && <Header />}
     <div class="flex-1"><slot /></div>
-    <Footer />
+    {chrome && <Footer />}
   </body>
 </html>

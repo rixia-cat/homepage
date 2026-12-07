@@ -79,6 +79,23 @@ describe("renderPreview", () => {
     expect(response.bodyHtml).toContain('<div class="table-scroll">');
   });
 
+  it("renders content only, without site header/footer (broken logo and never-hydrating theme menu)", async () => {
+    for (const collection of ["blog", "scribble", "other"]) {
+      const response = await renderPreview({
+        version: 1,
+        collection,
+        slugOrId: "x",
+        frontmatter: { title: "タイトル" },
+        body: "本文",
+      });
+      expect(response.bodyHtml).not.toContain("z-header");
+      expect(response.bodyHtml).not.toContain("メインナビゲーション");
+      expect(response.bodyHtml).not.toContain("ThemeMenu");
+      expect(response.bodyHtml).not.toContain("SiteDrawer");
+      expect(response.bodyHtml).not.toContain("<footer");
+    }
+  });
+
   it("renders a scribble note with card and full-note preview", async () => {
     const longBody = "あ".repeat(160);
     const response = await renderPreview({
