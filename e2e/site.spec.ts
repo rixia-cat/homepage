@@ -11,7 +11,7 @@ test("主要なページを表示し、横スクロールしない", async ({ pa
 
   const rss = await (await request.get("/blog/feed.xml")).text();
   const firstItem = /<item>([\s\S]*?)<\/item>/.exec(rss)?.[1] ?? "";
-  expect(firstItem, "記事がありません。先に npm run migrate:contentful を実行してください。").not.toBe("");
+  expect(firstItem, "記事がありません。先に bun run migrate:contentful を実行してください。").not.toBe("");
   const articlePath = new URL(/<link>([^<]+)<\/link>/.exec(firstItem)?.[1] ?? "/blog", "https://rixia.dev").pathname;
   const articleTitle = /<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/.exec(firstItem)?.[1] ?? "";
 

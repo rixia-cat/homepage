@@ -9,16 +9,16 @@ rixia.dev — Astro + React 19 アイランド + Tailwind CSS 4 で構築され�
 ## コマンド
 
 ```bash
-npm run dev          # 開発サーバー（コンテンツがローカルなので認証情報は不要）
-npm run build        # 本番ビルド（dist/ へ静的出力）
-npm run preview      # ビルド成果物のプレビュー
-npm run typecheck    # astro check
-npm run check        # Biome lint + format チェック
-npm run check:write  # Biome 自動修正
-npm test             # Vitest（ユニットテスト、e2e/ は除外）
-npx vitest run src/features/article/toc/headings.test.ts  # 単一テスト実行
-npm run test:e2e     # Playwright（mobile / desktop。astro dev を port 3101 で自動起動）
-npm run migrate:contentful  # 旧Contentfulからの移行（.env.local が必要。通常は実行しない）
+bun run dev          # 開発サーバー（コンテンツがローカルなので認証情報は不要）
+bun run build        # 本番ビルド（dist/ へ静的出力）
+bun run preview      # ビルド成果物のプレビュー
+bun run typecheck    # astro check
+bun run check        # Biome lint + format チェック
+bun run check:write  # Biome 自動修正
+bun run test             # Vitest（ユニットテスト、e2e/ は除外）
+bunx vitest run src/features/article/toc/headings.test.ts  # 単一テスト実行
+bun run test:e2e     # Playwright（mobile / desktop。astro dev を port 3101 で自動起動）
+bun run migrate:contentful  # 旧Contentfulからの移行（.env.local が必要。通常は実行しない）
 ```
 
 Lint / format は Biome（`biome.json`）。ESLint は使わない。`.astro` ファイルは Biome の対象外（`!**/*.astro`）。

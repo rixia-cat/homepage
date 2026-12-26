@@ -13,7 +13,7 @@ export default defineConfig({
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
-    command: `npm run build && npx astro preview --port ${port} --ignore-lock`,
+    command: `bun run build && bunx astro preview --port ${port} --ignore-lock`,
     port,
     reuseExistingServer: !process.env.CI,
   },
